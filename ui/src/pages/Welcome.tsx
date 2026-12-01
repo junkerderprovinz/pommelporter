@@ -37,12 +37,12 @@ export function Welcome({
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         <div className="flex flex-col gap-1">
-          <p className="text-status font-semibold text-carbon-text">{info.name}</p>
-          <p className="text-subline text-carbon-textSub">
+          <p className="text-status font-semibold text-stone-text">{info.name}</p>
+          <p className="text-subline text-stone-textSub">
             {t('welcome.byline', { version: info.version, publisher: info.publisher })}
           </p>
         </div>
-        <p className="text-body text-carbon-textSub">{lead(info)}</p>
+        <p className="text-body text-stone-textSub">{lead(info)}</p>
       </div>
     </Page>
   );

@@ -135,7 +135,7 @@ export function FolderChooser({
         </form>
 
         {roots.length > 1 && (
-          <div role="group" aria-label={t('chooser.drives')} className="flex flex-wrap gap-1.5" dir="ltr">
+          <div role="group" aria-label={t('chooser.drives')} className="glim-sel glim-sel--chip glim-sel--inline flex-wrap" dir="ltr">
             {roots.map((root) => {
               const on = root === activeRoot;
               return (
@@ -144,11 +144,7 @@ export function FolderChooser({
                   type="button"
                   aria-pressed={on}
                   onClick={() => go(root)}
-                  className={`h-7 min-w-14 rounded-pill px-3 text-sm font-medium transition-colors ${
-                    on
-                      ? 'bg-accent text-accentContrast'
-                      : 'glim-btn-subtle bg-carbon-surface2 text-carbon-textSub hover:bg-hover hover:text-carbon-text'
-                  }`}
+                  className={`glim-sel-seg h-7 min-w-14 px-3 text-sm${on ? ' glim-active' : ''}`}
                 >
                   {root}
                 </button>
@@ -160,21 +156,21 @@ export function FolderChooser({
         {/* Paths read left to right in every language, so the list does too. */}
         <div dir="ltr" className="glim-well min-h-24 flex-1 overflow-y-auto py-1">
           {folder === null && !error && (
-            <p className="px-3 py-6 text-center text-subline text-carbon-textMuted">{t('chooser.loading')}</p>
+            <p className="px-3 py-6 text-center text-subline text-stone-textMuted">{t('chooser.loading')}</p>
           )}
           {folder?.entries.map((entry) => (
             <button
               key={entry.path}
               type="button"
               onClick={() => go(entry.path)}
-              className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-sm text-carbon-text transition-colors hover:bg-hover"
+              className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-sm text-stone-text transition-colors hover:bg-hover"
             >
-              <IconFolder className="shrink-0 text-carbon-textMuted" />
+              <IconFolder className="shrink-0 text-stone-textMuted" />
               <span className="truncate">{entry.name}</span>
             </button>
           ))}
           {folder && folder.entries.length === 0 && (
-            <p className="px-3 py-6 text-center text-subline text-carbon-textMuted">{t('chooser.empty')}</p>
+            <p className="px-3 py-6 text-center text-subline text-stone-textMuted">{t('chooser.empty')}</p>
           )}
         </div>
 

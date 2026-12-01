@@ -10,15 +10,14 @@ body,
   height: 100%;
 }
 
-/* The two halves of the app tile, lit from the left. */
+/* The two halves of the app tile, lit from the left, on steps of the stone. */
 :root {
-  --tile-lit: #ffffff;
-  --tile-shade: #e0e0e0;
+  --tile-lit: var(--stone-surface);
+  --tile-shade: var(--stone-surface3);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --tile-lit: #4a4a4a;
-    --tile-shade: #393939;
+    --tile-lit: var(--stone-hover-raised);
   }
 }
 
@@ -45,19 +44,12 @@ input,
   user-select: text;
 }
 
-/* A field shows focus as a step up the surface ramp and its caret, not as the
-   ring every other control gets (GlimStone rule 14). */
-input:focus-visible {
-  outline: none;
-}
-
 /* Close is held back while the installer works, so it does not answer the
-   pointer either. */
+   pointer either. Its glyph takes GlimStone's disabled ink. */
 .glim-window-button:disabled {
-  opacity: 0.4;
   cursor: default;
 }
 .glim-window-button:disabled .glim-window-square {
   background-color: transparent;
-  color: var(--carbon-text-sub);
+  color: color-mix(in oklab, var(--stone-text) 38%, transparent);
 }

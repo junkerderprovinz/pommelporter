@@ -10,7 +10,7 @@ function List({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="glim-well flex flex-col gap-2 px-4 py-3">
       <p className="glim-eyebrow">{title}</p>
-      <ul className="flex flex-col gap-1.5 text-sm text-carbon-text">{children}</ul>
+      <ul className="flex flex-col gap-1.5 text-sm text-stone-text">{children}</ul>
     </div>
   );
 }
@@ -18,7 +18,7 @@ function List({ title, children }: { title: string; children: ReactNode }) {
 function Item({ children }: { children: ReactNode }) {
   return (
     <li className="flex items-baseline gap-2">
-      <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-carbon-textMuted" />
+      <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-stone-textMuted" />
       {children}
     </li>
   );
@@ -54,10 +54,10 @@ export function Confirm({
       <div className="my-auto flex flex-col gap-4">
         <div className="flex justify-center text-center">
           <div className="flex min-w-0 flex-col gap-0.5">
-            <p className="text-title font-semibold text-carbon-text">{info.name}</p>
-            <p className="text-body text-carbon-textSub">{t('confirm.lead', { name: info.name, version })}</p>
+            <p className="text-title font-semibold text-stone-text">{info.name}</p>
+            <p className="text-body text-stone-textSub">{t('confirm.lead', { name: info.name, version })}</p>
             {info.existing && (
-              <p dir="ltr" className="truncate text-start font-mono text-meta text-carbon-textMuted">
+              <p dir="ltr" className="truncate text-start font-mono text-meta text-stone-textMuted">
                 {info.existing.dir}
               </p>
             )}

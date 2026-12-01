@@ -11,7 +11,7 @@ it('hovers to the accent tint and not to a grey step', () => {
   const grey = sources
     .filter(([path]) => !path.startsWith('./glimstone/'))
     .flatMap(([path, text]) =>
-      [...text.matchAll(/hover:bg-carbon-(?:hover|hoverRaised|surface3)\b|:hover[^{]*\{[^}]*var\(--carbon-(?:hover|hover-raised|surface3)\)/g)].map(
+      [...text.matchAll(/hover:bg-stone-(?:hoverRaised|surface3)\b|:hover[^{]*\{[^}]*var\(--stone-(?:hover-raised|surface3)\)/g)].map(
         (m) => `${path}: ${m[0]}`,
       ),
     );

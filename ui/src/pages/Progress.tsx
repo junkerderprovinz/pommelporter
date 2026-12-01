@@ -2,6 +2,7 @@ import type { Info } from '../bridge';
 import { t, type Key } from '../i18n';
 import { amountText, componentName } from '../fetches';
 import { COMPONENTS_STEP, WAITING, fetching, fraction, stepState, type Fetch, type Mode, type Run, type StepState } from '../run';
+import { BusyRing } from '../glimstone/react/BusyRing';
 import { Button } from '../glimstone/react/Button';
 import { IconCheck, IconClose, IconLater } from '../components/icons';
 import { Page } from '../components/Page';
@@ -33,18 +34,18 @@ function StepMark({ state }: { state: Mark }) {
     case 'later':
       return <IconLater className="text-statusWarn" width={14} height={14} />;
     case 'running':
-      return <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-accent border-t-transparent" />;
+      return <BusyRing size="small" />;
     default:
-      return <span className="h-1.5 w-1.5 rounded-full bg-carbon-surface3" />;
+      return <span className="h-1.5 w-1.5 rounded-full bg-stone-surface3" />;
   }
 }
 
 const LABEL_INK: Record<Mark, string> = {
-  waiting: 'text-carbon-textMuted',
-  running: 'text-carbon-text font-medium',
-  done: 'text-carbon-textSub',
+  waiting: 'text-stone-textMuted',
+  running: 'text-stone-text font-medium',
+  done: 'text-stone-textSub',
   failed: 'text-statusFail font-medium',
-  later: 'text-carbon-textSub',
+  later: 'text-stone-textSub',
 };
 
 /** A component's row mark: one the app fetches later is not a failed install. */
@@ -131,12 +132,9 @@ export function Progress({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
-          className="glim-meter h-2 shrink-0 overflow-hidden rounded-pill bg-carbon-surface2"
+          className={`glim-meter glim-progress shrink-0 ${failed ? 'glim-progress--failed' : percent === 100 ? 'glim-progress--done' : ''}`}
         >
-          <div
-            className={`h-full rounded-pill ease-out motion-safe:transition-[width] motion-safe:duration-500 ${failed ? 'bg-statusFailSolid' : 'bg-accent'}`}
-            style={{ width: `${percent}%` }}
-          />
+          <div className="glim-progress-fill" style={{ width: `${percent}%` }} />
         </div>
         <ol className="flex flex-col">
           {run.steps.map((step, i) => {
@@ -162,11 +160,11 @@ export function Progress({
                             </span>
                             <span className={LABEL_INK[mark]}>{componentName(c)}</span>
                             <span className="flex-1" />
-                            <span className="text-carbon-textMuted tabular-nums">{fetchDetail(f)}</span>
+                            <span className="text-stone-textMuted tabular-nums">{fetchDetail(f)}</span>
                           </span>
                           {/* The program words its status itself, so the line keeps its own direction. */}
                           {f.state === 'running' && f.status && (
-                            <span dir="auto" className="truncate ps-7 text-carbon-textMuted">
+                            <span dir="auto" className="truncate ps-7 text-stone-textMuted">
                               {f.status}
                             </span>
                           )}
@@ -181,11 +179,11 @@ export function Progress({
         </ol>
         {failed && (
           <div role="alert" className="glim-well flex shrink-0 flex-col gap-1 px-4 py-2.5">
-            <p className="text-sm font-medium text-carbon-text">
+            <p className="text-sm font-medium text-stone-text">
               {t(mode === 'install' ? 'progress.failed.install' : 'progress.failed.uninstall', { name: info.name })}
             </p>
             {/* The platform reports in English, so the sentence keeps its own direction. */}
-            <p dir="auto" className="max-h-10 overflow-y-auto text-subline break-words text-carbon-textSub select-text">
+            <p dir="auto" className="max-h-10 overflow-y-auto text-subline break-words text-stone-textSub select-text">
               {run.error}
             </p>
           </div>

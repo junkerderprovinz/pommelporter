@@ -37,6 +37,55 @@ export function popoverIsOpen(): boolean {
  * back to the anchor, or to the control inside it when the anchor is a box. Returns the cleanup, which hides it if it is still open.
  */
 export function openPopover(popover: HTMLElement, anchor: HTMLElement, name: string, onClose: () => void): () => void {
+  const unplace = showBeside(popover, anchor, name);
+  const first = popover.querySelector<HTMLElement>(FOCUSABLE);
+  if (first) first.focus();
+  else {
+    popover.tabIndex = -1;
+    popover.focus();
+  }
+  const onToggle = (e: Event) => {
+    if ((e as ToggleEvent).newState !== "closed") return;
+    const active = document.activeElement;
+    if (!active || active === document.body || popover.contains(active)) (anchor.matches(FOCUSABLE) ? anchor : anchor.querySelector<HTMLElement>(FOCUSABLE) ?? anchor).focus();
+    onClose();
+  };
+  popover.addEventListener("toggle", onToggle);
+  return () => {
+    popover.removeEventListener("toggle", onToggle);
+    unplace();
+    if (popover.matches(":popover-open")) popover.hidePopover();
+  };
+}
+
+/**
+ * Shows a popover beside its anchor, as `openPopover` does, but leaves the
+ * focus where it is: for a pointer aid over a control that keeps the keys,
+ * such as the clock face over a time field. It wants `popover="manual"`, since
+ * a press on the anchor must not dismiss it, so a press outside both and
+ * Escape call `onClose` here. Returns the cleanup, which hides it.
+ */
+export function floatBeside(popover: HTMLElement, anchor: HTMLElement, name: string, onClose: () => void): () => void {
+  const unplace = showBeside(popover, anchor, name);
+  const onPress = (e: PointerEvent) => {
+    const target = e.target as Node;
+    if (!popover.contains(target) && !anchor.contains(target)) onClose();
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") onClose();
+  };
+  document.addEventListener("pointerdown", onPress, true);
+  document.addEventListener("keydown", onKey);
+  return () => {
+    document.removeEventListener("pointerdown", onPress, true);
+    document.removeEventListener("keydown", onKey);
+    unplace();
+    if (popover.matches(":popover-open")) popover.hidePopover();
+  };
+}
+
+/** Shows a popover tied to its anchor, by CSS anchor positioning or placed by hand. Returns the unplacing. */
+function showBeside(popover: HTMLElement, anchor: HTMLElement, name: string): () => void {
   let unplace: () => void;
   if (anchorSupported()) {
     anchor.style.setProperty("anchor-name", name);
@@ -59,23 +108,61 @@ export function openPopover(popover: HTMLElement, anchor: HTMLElement, name: str
     place();
   }
   if (!popover.matches(":popover-open")) popover.showPopover();
-  const first = popover.querySelector<HTMLElement>(FOCUSABLE);
-  if (first) first.focus();
-  else {
-    popover.tabIndex = -1;
-    popover.focus();
-  }
-  const onToggle = (e: Event) => {
-    if ((e as ToggleEvent).newState !== "closed") return;
-    const active = document.activeElement;
-    if (!active || active === document.body || popover.contains(active)) (anchor.matches(FOCUSABLE) ? anchor : anchor.querySelector<HTMLElement>(FOCUSABLE) ?? anchor).focus();
-    onClose();
+  return unplace;
+}
+
+/**
+ * Lets a closing surface leave on its own exit animation. A framework takes
+ * the element away at once, so the returned cleanup, run as it goes, puts an
+ * inert copy back where it stood, marks it `data-leaving` for the stylesheet
+ * and drops it when its exit animations end, or at once without any. A portal
+ * may take its own box away with the element, so the copy goes into the
+ * nearest place above it that is still on the page. The copy waits a
+ * microtask, since a development build detaches and reattaches a live element.
+ */
+export function leaveBehind(el: HTMLElement | null): () => void {
+  if (!el) return () => {};
+  const where = (): { chain: Node[]; next: Node | null } => {
+    const chain: Node[] = [];
+    for (let n = el.parentNode; n; n = n.parentNode) chain.push(n);
+    return { chain, next: el.nextSibling };
   };
-  popover.addEventListener("toggle", onToggle);
+  // A framework may hand the element over before it is placed, so the place is read again once it is.
+  let first = where();
+  queueMicrotask(() => {
+    if (el.isConnected) first = where();
+  });
   return () => {
-    popover.removeEventListener("toggle", onToggle);
-    unplace();
-    if (popover.matches(":popover-open")) popover.hidePopover();
+    const { chain, next } = el.isConnected ? where() : first;
+    if (chain.length === 0) return;
+    const copy = el.cloneNode(true) as HTMLElement;
+    queueMicrotask(() => {
+      if (el.isConnected) return;
+      const host = chain.find((n) => n.isConnected);
+      if (!host) return;
+      for (const node of [copy, ...copy.querySelectorAll("[id]")]) node.removeAttribute("id");
+      copy.setAttribute("data-leaving", "");
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      host.insertBefore(copy, next && next.parentNode === host ? next : null);
+      const running = copy.getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation && a.animationName.startsWith("glim-leave"));
+      const drop = () => copy.remove();
+      if (running.length === 0) return drop();
+      void Promise.all(running.map((a) => a.finished)).then(drop, drop);
+      setTimeout(drop, 1000);
+    });
+  };
+}
+
+/** leaveBehind for a framework that reports an element's removal as a null ref, as Vue's function refs do. */
+export function leavingRef(): (el: unknown) => void {
+  let leave: (() => void) | undefined;
+  return (el) => {
+    if (el instanceof HTMLElement) leave = leaveBehind(el);
+    else {
+      leave?.();
+      leave = undefined;
+    }
   };
 }
 

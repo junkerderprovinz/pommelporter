@@ -39,7 +39,7 @@ export function WindowCard({
     </>
   );
   if (!info.frameless) {
-    return <div className="flex h-full flex-col bg-carbon-surface">{content}</div>;
+    return <div className="flex h-full flex-col bg-stone-surface">{content}</div>;
   }
   return (
     <div className="h-full p-3">

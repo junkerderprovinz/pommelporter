@@ -50,15 +50,15 @@ export function Done({
       }
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <p className="text-title font-semibold text-carbon-text">
+        <p className="text-title font-semibold text-stone-text">
           {t(installed ? 'done.installed' : 'done.uninstalled', { name: info.name })}
         </p>
-        {!installed && <p className="max-w-md text-body text-carbon-textSub">{stays(info, 'note')}</p>}
+        {!installed && <p className="max-w-md text-body text-stone-textSub">{stays(info, 'note')}</p>}
         {installed && names.length > 0 && (
           <div className="glim-well flex max-w-md flex-col gap-1 px-4 py-2.5 text-start">
-            <p className="text-sm text-carbon-text">{t('done.later', { name: info.name, list: nameList(names) })}</p>
+            <p className="text-sm text-stone-text">{t('done.later', { name: info.name, list: nameList(names) })}</p>
             {later.map((f, i) => (
-              <p key={f.id} className="text-subline text-carbon-textSub">
+              <p key={f.id} className="text-subline text-stone-textSub">
                 {t('done.reason', { component: names[i]!, reason: reasonText(f) })}
               </p>
             ))}
@@ -69,7 +69,7 @@ export function Done({
                   aria-expanded={details}
                   aria-controls="fetch-details"
                   onClick={() => setDetails(!details)}
-                  className="flex items-center gap-1 self-start text-subline text-carbon-textMuted hover:text-carbon-text"
+                  className="flex items-center gap-1 self-start text-subline text-stone-textMuted hover:text-stone-text"
                 >
                   {t('button.details')}
                   <span className={`flex motion-safe:transition-transform ${details ? 'rotate-180' : ''}`}>
@@ -80,7 +80,7 @@ export function Done({
                   <div id="fetch-details" className="flex max-h-16 flex-col gap-1 overflow-y-auto">
                     {/* The errors are in English, so each line keeps its own direction. */}
                     {errors.map((e) => (
-                      <p key={e} dir="auto" className="text-subline break-words text-carbon-textMuted select-text">
+                      <p key={e} dir="auto" className="text-subline break-words text-stone-textMuted select-text">
                         {e}
                       </p>
                     ))}

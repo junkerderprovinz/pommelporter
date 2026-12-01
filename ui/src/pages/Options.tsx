@@ -86,9 +86,9 @@ export function Options({
     >
       <div className="my-auto flex flex-col gap-5">
         {!linux && (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col">
             <div className="flex items-center gap-4">
-              <span className="flex shrink-0 items-center gap-1.5 text-sm text-carbon-text">
+              <span className="flex shrink-0 items-center gap-1.5 text-sm text-stone-text">
                 {t('options.folder')}
                 <InfoBubble tip={t('options.folderHint', { name: info.name })} />
               </span>
@@ -98,14 +98,15 @@ export function Options({
                   value={dir}
                   aria-label={t('options.folder')}
                   aria-invalid={refusal !== ''}
+                  aria-describedby={refusal ? 'folder-refusal' : undefined}
                   onChange={(e) => onChange({ ...choices, dir: e.target.value })}
                 />
                 <Button label={t('button.browse')} labelKey="button.browse" tone="neutral" onClick={() => setChoosing(true)} />
               </span>
             </div>
             {refusal && (
-              <p role="alert" className="flex items-start gap-2 text-subline text-statusWarn">
-                <IconWarning className="mt-0.5 shrink-0" width={14} height={14} />
+              <p id="folder-refusal" role="alert" className="glim-field-error">
+                <IconWarning />
                 <span>{refusal}</span>
               </p>
             )}

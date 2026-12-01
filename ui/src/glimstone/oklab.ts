@@ -17,6 +17,7 @@ export type Oklab = [number, number, number];
  */
 export const INK_LIGHTNESS = { light: 0.5, dark: 0.74, lightMore: 0.4, darkMore: 0.84 } as const;
 
+
 const linear = (v: number) => {
   const s = v / 255;
   return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
@@ -50,6 +51,17 @@ export function srgbOf([L, a, b]: Oklab): string {
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ];
   return '#' + rgb.map((v) => Math.round(Math.min(1, Math.max(0, gamma(v))) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+/**
+ * A stone step as tokens.css paints it for the accent `hex`: `lightness` in
+ * OKLab, in the accent's hue, with `share` of its chroma and at most `cap`.
+ */
+export function stoneOf(hex: string, lightness: number, share: number, cap: number): string {
+  const [, a, b] = oklabOf(hex);
+  const c = Math.hypot(a, b);
+  const k = c === 0 ? 0 : Math.min(c * share, cap) / c;
+  return srgbOf([lightness, a * k, b * k]);
 }
 
 /** `hex` moved toward black until its lightness is at most `lightness`. */

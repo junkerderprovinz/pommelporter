@@ -64,6 +64,12 @@ export const MARKS = {
     size: 14,
     body: '<path d="M10.715 -0.000976562c-0.1998 0 -0.3976 0.039922962 -0.5818 0.117424562 -0.18301 0.07702 -0.34892 0.18961 -0.48808 0.331228L1.40732 8.64549c-0.06116 0.06086 -0.10553 0.13651 -0.12879 0.21959L0.0185299 13.3651c-0.0487051 0.1739 0.0001992 0.3606 0.1279281 0.4884 0.12773 0.1277 0.314422 0.1766 0.488369 0.1279l4.500003 -1.26c0.08308 -0.0233 0.15873 -0.0677 0.21959 -0.1288l8.19768 -8.2377 0.0014 -0.00135c0.1399 -0.13917 0.251 -0.30459 0.3269 -0.48679 0.0762 -0.18278 0.1154 -0.37884 0.1154 -0.57686 0 -0.19802 -0.0392 -0.39408 -0.1154 -0.57687 -0.0759 -0.1822 -0.187 -0.34763 -0.3269 -0.48679l-0.0014 -0.00134L11.7859 0.448721c-0.1393 -0.14211 -0.3056 -0.255064 -0.4891 -0.332273 -0.1842 -0.0775016 -0.382 -0.117424562 -0.5818 -0.117424562Z"/>',
   },
+  /** `IconTrash`: the remove button of a connection row. */
+  trash: {
+    viewBox: "0 0 14 14",
+    size: 14,
+    body: '<path fill-rule="evenodd" d="M5.76256 2.01256C6.09075 1.68437 6.53587 1.5 7 1.5c0.46413 0 0.90925 0.18437 1.23744 0.51256 0.20736 0.20737 0.35731 0.46141 0.43961 0.73744h-3.3541c0.0823 -0.27603 0.23225 -0.53007 0.43961 -0.73744ZM3.78868 2.75c0.10537 -0.67679 0.42285 -1.30773 0.91322 -1.798097C5.3114 0.34241 6.13805 0 7 0c0.86195 0 1.6886 0.34241 2.2981 0.951903 0.49037 0.490367 0.8079 1.121307 0.9132 1.798097H13c0.4142 0 0.75 0.33579 0.75 0.75 0 0.41422 -0.3358 0.75 -0.75 0.75h-1v8.25c0 0.3978 -0.158 0.7794 -0.4393 1.0607S10.8978 14 10.5 14h-7c-0.39783 0 -0.77936 -0.158 -1.06066 -0.4393C2.15804 13.2794 2 12.8978 2 12.5V4.25H1c-0.414214 0 -0.75 -0.33578 -0.75 -0.75 0 -0.41421 0.335786 -0.75 0.75 -0.75h2.78868ZM5 5.87646c0.34518 0 0.625 0.27983 0.625 0.625V10.503c0 0.3451 -0.27982 0.625 -0.625 0.625s-0.625 -0.2799 -0.625 -0.625V6.50146c0 -0.34517 0.27982 -0.625 0.625 -0.625Zm4.625 0.625c0 -0.34517 -0.27982 -0.625 -0.625 -0.625s-0.625 0.27983 -0.625 0.625V10.503c0 0.3451 0.27982 0.625 0.625 0.625s0.625 -0.2799 0.625 -0.625V6.50146Z" clip-rule="evenodd"/>',
+  },
   /** `IconEye`: the reveal eye of a PasswordField while the secret is hidden. */
   eye: {
     viewBox: "0 0 14 14",
@@ -95,6 +101,12 @@ export const MARKS = {
     body: '<rect x="6.8" y="2.5" width="2.4" height="11" rx="0.6" transform="rotate(45 8 8)"/><rect x="6.8" y="2.5" width="2.4" height="11" rx="0.6" transform="rotate(-45 8 8)"/>',
   },
   /** `IconBack` from the assortment: the previous page or step. It turns round under a right-to-left language. */
+  /** `IconSearch` from the assortment: the picker window's search field. */
+  search: {
+    viewBox: "-0.001 0 13.988 13.988",
+    size: 14,
+    body: '<path fill-rule="evenodd" clip-rule="evenodd" d="M2 6a4 4 0 1 1 8 0 4 4 0 0 1 -8 0Zm4 -6a6 6 0 1 0 3.476 10.89l2.817 2.817a1 1 0 0 0 1.414 -1.414l-2.816 -2.816A6 6 0 0 0 6 0Z"/>',
+  },
   back: {
     viewBox: "4.25 3.6 12.8 12.8",
     size: 14,
@@ -118,6 +130,18 @@ export const MARKS = {
     size: 14,
     body: '<path fill-rule="evenodd" d="M2.25 2H11.75A1.5 1.5 0 0 1 13.25 3.5V11.75A1.5 1.5 0 0 1 11.75 13.25H2.25A1.5 1.5 0 0 1 0.75 11.75V3.5A1.5 1.5 0 0 1 2.25 2ZM3.25 0.5H4.5V2H3.25ZM9.5 0.5H10.75V2H9.5ZM2.25 6H4.75V8.25H2.25ZM5.75 6H8.25V8.25H5.75ZM9.25 6H11.75V8.25H9.25ZM2.25 9.5H4.75V11.75H2.25ZM5.75 9.5H8.25V11.75H5.75Z"></path>',
   },
+  /** `IconClock` from the assortment: a time of day. */
+  clock: {
+    viewBox: "2 2 20 20",
+    size: 14,
+    body: '<path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12S17.5 2 12 2M17 13H11V7H12.5V11.5H17V13Z"/>',
+  },
+  /** The eyedropper of a ColorPicker, which takes a colour from anywhere on the screen. */
+  eyedropper: {
+    viewBox: "0 0 16 16",
+    size: 16,
+    body: '<path d="M11.3 1.2a2.2 2.2 0 0 1 3.1 3.1l-1.9 1.9.6.6a.9.9 0 0 1-1.3 1.3l-.3-.3-5.6 5.6a2 2 0 0 1-1 .5l-1.9.4-.8.8a.9.9 0 0 1-1.3-1.3l.8-.8.4-1.9a2 2 0 0 1 .5-1l5.6-5.6-.3-.3a.9.9 0 0 1 1.3-1.3l.6.6Zm-2.8 5-5.3 5.3-.2 1 1-.2 5.3-5.3Z"/>',
+  },
   /** `IconStar` from the assortment: one star of a rating. */
   star: {
     viewBox: "1.007 0.513 21.972 21.972",
@@ -136,6 +160,12 @@ export const MARKS = {
     size: 16,
     body: '<path fill-rule="evenodd" d="M0 1.5C0 0.671573 0.671573 0 1.5 0H4c0.82843 0 1.5 0.671573 1.5 1.5v11c0 0.8284 -0.67157 1.5 -1.5 1.5H1.5C0.671573 14 0 13.3284 0 12.5v-11ZM10 0c-0.82843 0 -1.5 0.671573 -1.5 1.5v11c0 0.8284 0.67157 1.5 1.5 1.5h2.5c0.8284 0 1.5 -0.6716 1.5 -1.5v-11c0 -0.828427 -0.6716 -1.5 -1.5 -1.5H10Z" clip-rule="evenodd" stroke-width="1"></path>',
   },
+  /** `IconMore` from the assortment: the button that opens a row's other actions. */
+  more: {
+    viewBox: "0 0 14 14",
+    size: 16,
+    body: '<path fill-rule="evenodd" d="M7 14c3.866 0 7-3.134 7-7 0-3.866-3.134-7-7-7-3.866 0-7 3.134-7 7 0 3.866 3.134 7 7 7ZM4 8c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1Zm4-1c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1Zm2 1c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1Z" clip-rule="evenodd"/>',
+  },
   /** `IconResetArrow` from the assortment: put a timer or a pad back to where it started. */
   resetArrow: {
     viewBox: "1.5 1 13 13",
@@ -147,7 +177,7 @@ export const MARKS = {
 // The toast's severity as filled shapes (design-language.md, "Icon glyphs"). The
 // mark inside each is painted in the card's own surface colour so it reads as a
 // cutout.
-const CUTOUT = 'fill="var(--carbon-surface, transparent)"';
+const CUTOUT = 'fill="var(--stone-surface, transparent)"';
 export const TOAST_MARKS = {
   success: {
     viewBox: "0 0 16 16",

@@ -10,6 +10,7 @@ export * from "./contrast.ts";
 export * from "./controls.ts";
 export * from "./deprecated.ts";
 export * from "./dialog.ts";
+export * from "./glyphStyle.ts";
 export * from "./inputModality.ts";
 export * from "./marks.ts";
 export * from "./media.ts";
