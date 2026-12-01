@@ -4,6 +4,18 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/pommelporter/releases).
 
+## 1.2.9 - 2026-12-01
+
+## 🎨 Design
+
+- **The window follows GlimStone 5.0.3.** Its surfaces are stone with a faint share of the app's colour, cards and fields have no frame, and the words are set in IBM Plex Sans. The app's tile stands on the same stone.
+- **A folder the installer can't use turns its field red.** The field shakes once, and the reason stands under it.
+- The progress bar carries a sheen while the installer works, and the step under way shows GlimStone's busy ring.
+
+## 🐛 Fixed
+
+- **The folder picker shows the chosen drive in a Windows contrast theme.** Its drive buttons had no edge there, so the chosen one looked like the others.
+
 ## 1.2.8 - 2026-11-27
 
 ## 🎨 Design
