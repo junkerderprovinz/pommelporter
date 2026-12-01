@@ -4,7 +4,7 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/pommelporter/releases).
 
-## 1.3.0 - 2026-12-01
+## 1.3.0 - 2026-12-02
 
 The window takes GlimStone 5's stone look, the installed program can fetch what belongs next to it, and an uninstall takes that along.
 
