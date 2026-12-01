@@ -4,75 +4,29 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/pommelporter/releases).
 
-## 1.2.9 - 2026-12-01
+## 1.3.0 - 2026-12-01
 
-## 🎨 Design
-
-- **The window follows GlimStone 5.0.3.** Its surfaces are stone with a faint share of the app's colour, cards and fields have no frame, and the words are set in IBM Plex Sans. The app's tile stands on the same stone.
-- **A folder the installer can't use turns its field red.** The field shakes once, and the reason stands under it.
-- The progress bar carries a sheen while the installer works, and the step under way shows GlimStone's busy ring.
-
-## 🐛 Fixed
-
-- **The folder picker shows the chosen drive in a Windows contrast theme.** Its drive buttons had no edge there, so the chosen one looked like the others.
-
-## 1.2.8 - 2026-11-27
-
-## 🎨 Design
-
-- **The window follows GlimStone 4.9.2.** The installer looks just as before.
-- The README's donation buttons stay centred when their row wraps, and its section titles are set in the house typeface.
-
-## 1.2.7 - 2026-11-24
-
-## 🎨 Design
-
-- **The window follows GlimStone 4.9.0.** The installer looks just as before.
-
-## 1.2.6 - 2026-11-22
-
-## 🐛 Fixed
-
-- **A silent uninstall ends a copy it cannot reach.** When a deployment tool uninstalled as the system account, or someone ran the uninstaller over SSH, it couldn't see the app's window in the user's session, so the app and the programs it started kept running with their files open. The uninstaller now ends them. A copy in its own session is still asked to quit first.
-
-## 1.2.5 - 2026-11-20
-
-## 🎨 Design
-
-- **The window follows GlimStone 4.8.1.** GlimStone keeps the tails of Arabic letters on button labels itself, so the installer drops the rule it carried for that. The window looks just as before.
-
-## 1.2.4 - 2026-11-20
-
-## 🎨 Design
-
-- **The window follows GlimStone 4.7.0.** The folder picker stays open when you click beside it, so a folder name you are typing isn't lost to a stray click. Cancel and Escape still close it.
-
-## 🐛 Fixed
-
-- **Arabic button labels keep their whole letters.** The parts of a letter that reach below the line were cut off, so the two dots under ي went missing and Next read as التالى. Website, Next and Use this folder show their full words now, and the buttons keep their size.
-
-## 1.2.3 - 2026-11-18
-
-## 🐛 Fixed
-
-- **A folder with spaces after /D= installs where it should.** Deployment tools pass the folder after `/D=` without quotes, the way NSIS reads it, and the installer cut it at the first space, so `/D=C:\Program Files\App` installed into `C:\Program`.
-
-## 1.2.2 - 2026-11-17
-
-## 🎨 Design
-
-- **The window follows GlimStone 4.5.4.** Every button takes the same soft shade of the app's colour under the pointer, and its words stay easy to read on it. Accent text in the light theme is a little deeper, so it reads clearly on every ground, and the ring that shows where the keyboard is stands out on every background.
-
-## 🐛 Fixed
-
-- **The folder picker lights up like the rest of the window.** Its folder rows and drive buttons turned a plain grey under the pointer and now take the same shade of the app's colour as every button.
-
-## 1.2.1 - 2026-11-12
+The window takes GlimStone 5's stone look, the installed program can fetch what belongs next to it, and an uninstall takes that along.
 
 ## ✨ Added
 
 - **The installed program can fetch a component itself.** Files that belong next to the program, such as helper programs from the app's own release, are fetched by running the freshly installed program with the component's arguments, without a window. The row shows how far it has come and what it is doing, from the lines the program prints. A program that fails, cannot start or is still at work after 15 minutes leaves its component for the first start like a failed download, and Skip ends it.
 - **An uninstall takes what the program added to its folder.** An app lists the files and folders its program creates there in `Removes`, and an uninstall removes them with the rest, so on Windows the install folder goes too. A path outside the install folder is refused.
+
+## 🎨 Design
+
+- **The window follows GlimStone 5.0.4.** Its surfaces are stone with a faint share of the app's colour, cards and fields have no frame, and the words are set in IBM Plex Sans. The app's tile stands on the same stone. Every button takes the same soft shade of the app's colour under the pointer and keeps its words easy to read on it, and a button that can't be pressed keeps its greyed look under the pointer and in a Windows contrast theme.
+- **A folder the installer can't use turns its field red.** The field shakes once, and the reason stands under it.
+- **The folder picker stays open when you click beside it,** so a folder name you are typing isn't lost to a stray click. Cancel and Escape still close it.
+- The progress bar carries a sheen while the installer works, and the step under way shows GlimStone's busy ring, in a Windows contrast theme too.
+- The README's donation buttons stay centred when their row wraps, and its section titles are set in the house typeface.
+
+## 🐛 Fixed
+
+- **The folder picker lights up like the rest of the window.** Its folder rows and drive buttons take the same shade of the app's colour under the pointer as every button. In a Windows contrast theme the drive buttons have an edge and the chosen one stands out.
+- **A folder with spaces after /D= installs where it should.** Deployment tools pass the folder after `/D=` without quotes, the way NSIS reads it, and the installer cut it at the first space, so `/D=C:\Program Files\App` installed into `C:\Program`.
+- **Arabic button labels keep their whole letters.** The parts of a letter that reach below the line were cut off, so the two dots under ي went missing and Next read as التالى. Website, Next and Use this folder show their full words, and the buttons keep their size.
+- **A silent uninstall ends a copy it cannot reach.** When a deployment tool uninstalled as the system account, or someone ran the uninstaller over SSH, it couldn't see the app's window in the user's session, so the app and the programs it started kept running with their files open. The uninstaller ends them. A copy in its own session is still asked to quit first.
 
 ## 🔧 Under the hood
 
