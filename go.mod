@@ -6,7 +6,7 @@ toolchain go1.27.4
 
 require (
 	github.com/go-ole/go-ole v1.3.0
-	github.com/srwiley/oksvg v0.0.0-20261128223155-6cfcc1719ad0
+	github.com/srwiley/oksvg v0.0.0-20261204053036-e6ca1013a512
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592
 	github.com/wailsapp/wails/v3 v3.1.0
 	golang.org/x/image v0.48.0
