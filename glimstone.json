@@ -3,7 +3,7 @@
     {
       "name": "ui",
       "mode": "port",
-      "version": "5.0.4",
+      "version": "5.0.5",
       "versionFile": "ui/src/glimstone/version.ts"
     }
   ]
