@@ -46,6 +46,27 @@ func TestDefaultsOnAFirstInstall(t *testing.T) {
 	}
 }
 
+func TestAFirstInstallTicksTheChoicesOnByDefault(t *testing.T) {
+	p, _ := testPlatform(t)
+	app := appFixture()
+	app.Choices = []setup.Choice{{ID: "autostart", Default: true}, {ID: "folders"}}
+	if got, want := p.Defaults(app).Choices, map[string]bool{"autostart": true}; !reflect.DeepEqual(got, want) {
+		t.Errorf("Choices = %v, want %v", got, want)
+	}
+}
+
+func TestAnUpdateLeavesTheChoicesOnByDefaultUnticked(t *testing.T) {
+	p, _ := testPlatform(t)
+	app := appFixture()
+	app.Choices = []setup.Choice{{ID: "autostart", Default: true}}
+	if err := p.register(app, `D:\Apps\Prog`, 0, setup.Options{StartMenu: true}); err != nil {
+		t.Fatal(err)
+	}
+	if got := p.Defaults(app).Choices; got != nil {
+		t.Errorf("Choices = %v, want none", got)
+	}
+}
+
 func TestDefaultsFollowTheEarlierChoice(t *testing.T) {
 	p, _ := testPlatform(t)
 	app := appFixture()

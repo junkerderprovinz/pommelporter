@@ -44,6 +44,7 @@ type Choice struct {
 	ID        string            `json:"id"`
 	Label     map[string]string `json:"label"`
 	Platforms []string          `json:"-"`
+	Default   bool              `json:"-"`
 	Do        []string          `json:"-"`
 	Undo      []string          `json:"-"`
 }
@@ -55,6 +56,21 @@ func (a App) ChoicesOn(platform string) []Choice {
 	for _, c := range a.Choices {
 		if len(c.Platforms) == 0 || slices.Contains(c.Platforms, platform) {
 			on = append(on, c)
+		}
+	}
+	return on
+}
+
+// DefaultChoices are the choices on platform that a first install starts
+// with ticked, or nil when there are none.
+func (a App) DefaultChoices(platform string) map[string]bool {
+	var on map[string]bool
+	for _, c := range a.ChoicesOn(platform) {
+		if c.Default {
+			if on == nil {
+				on = map[string]bool{}
+			}
+			on[c.ID] = true
 		}
 	}
 	return on

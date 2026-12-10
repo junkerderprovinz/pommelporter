@@ -6,6 +6,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -139,6 +140,20 @@ func TestNothingIsInstalledBeforeTheFirstInstall(t *testing.T) {
 	}
 	if o := New().Defaults(app); !o.StartMenu || !o.Desktop {
 		t.Errorf("Defaults = %+v, want both entries on", o)
+	}
+}
+
+func TestOnlyAFirstInstallTicksTheChoicesOnByDefault(t *testing.T) {
+	newHome(t)
+	app := testApp()
+	app.Choices = []setup.Choice{{ID: "autostart", Default: true}, {ID: "folders"}}
+	o := New().Defaults(app)
+	if want := map[string]bool{"autostart": true}; !reflect.DeepEqual(o.Choices, want) {
+		t.Fatalf("first install: Choices = %v, want %v", o.Choices, want)
+	}
+	install(t, app, o)
+	if got := New().Defaults(app).Choices; got != nil {
+		t.Errorf("update: Choices = %v, want none", got)
 	}
 }
 

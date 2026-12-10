@@ -25,3 +25,17 @@ func TestChoicesRunOnlyWhereTheyApply(t *testing.T) {
 		t.Fatalf("%d choices on Windows", got)
 	}
 }
+
+func TestChoicesOnByDefaultAreTickedWhereTheyApply(t *testing.T) {
+	app := App{Choices: []Choice{
+		{ID: "autostart", Default: true},
+		{ID: "folders"},
+		{ID: "mac", Platforms: []string{"darwin"}, Default: true},
+	}}
+	if got, want := app.DefaultChoices("windows"), map[string]bool{"autostart": true}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+	if got := (App{Choices: []Choice{{ID: "folders"}}}).DefaultChoices("linux"); got != nil {
+		t.Fatalf("none on by default, got %v", got)
+	}
+}

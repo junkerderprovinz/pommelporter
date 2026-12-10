@@ -50,7 +50,7 @@ type App struct {
 	// Legacy names what earlier installers left behind.
 	Legacy Legacy
 	// Choices are ticks of the app's own on the options page, each unticked
-	// until the person ticks it.
+	// until the person ticks it, unless it sets Default.
 	Choices []Choice
 	// Stays names what an uninstall leaves on the computer, by language code
 	// such as "de", with "en" for a language it lacks. Without it the window
@@ -142,8 +142,12 @@ type Choice struct {
 	// Platforms limits the choice to these, "windows" or "linux"; empty
 	// means everywhere.
 	Platforms []string
-	Do        []string
-	Undo      []string
+	// Default ticks the choice on a first install, in the window and for /S.
+	// An update leaves it unticked, since the person may have switched it
+	// off inside the app.
+	Default bool
+	Do      []string
+	Undo    []string
 }
 
 // Legacy names the registry keys of earlier installers, relative to

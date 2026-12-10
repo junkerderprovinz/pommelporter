@@ -53,6 +53,9 @@ func (platform) Defaults(app setup.App) setup.Options {
 	o.Dir = p.dir
 	if s, ok := loadState(p); ok {
 		o.StartMenu, o.Desktop, o.Language = s.StartMenu, s.Desktop, s.Language
+	} else {
+		// An installed copy may have had a choice switched off inside the app.
+		o.Choices = app.DefaultChoices("linux")
 	}
 	return o
 }

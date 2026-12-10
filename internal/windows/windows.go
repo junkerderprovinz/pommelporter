@@ -79,12 +79,17 @@ func (p *platform) Defaults(app setup.App) setup.Options {
 	if dir == "" {
 		dir = filepath.Join(p.places.programFiles, app.Name)
 	}
-	return setup.Options{
+	o := setup.Options{
 		Dir:       dir,
 		StartMenu: p.choice(app, "StartMenuShortcut"),
 		Desktop:   p.choice(app, "DesktopShortcut"),
 		Language:  readLanguage(filepath.Join(p.places.programData, app.Name, settingsFile)),
 	}
+	// An installed copy may have had a choice switched off inside the app.
+	if p.Existing(app) == nil {
+		o.Choices = app.DefaultChoices("windows")
+	}
+	return o
 }
 
 // choice reads the last choice for a shortcut, else the one an earlier
