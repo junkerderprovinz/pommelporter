@@ -4,6 +4,12 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/pommelporter/releases).
 
+## Unreleased
+
+## ✨ Added
+
+- **A choice can start ticked.** An app sets `Default` on one of its own choices, such as starting the app when the person signs in. A first install then shows it ticked, and `/S` carries it out too. An update leaves it unticked, since the person may have switched it off inside the app, and an unticked choice changes nothing.
+
 ## 1.3.1 - 2026-12-05
 
 ## 🎨 Design

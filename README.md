@@ -155,6 +155,18 @@ Removes: []string{"helpers"},
 
 An uninstall removes these files and folders with the rest of the program, so the install folder goes too once nothing else is in it. An absolute path, or one that climbs out with `..`, is refused.
 
+An app's own ticks on the options page, for things the installed program does itself, go in `Choices`. After an install the program runs once with `Do` for each ticked one, and before an uninstall it runs with `Undo` for all of them. A choice with `Default` starts ticked on a first install, in the window and with `/S`. An update shows it unticked, because the person may have switched it off inside the app, and an unticked choice changes nothing:
+
+```go
+Choices: []pommelporter.Choice{{
+	ID:      "autostart",
+	Label:   map[string]string{"en": "Start PommelExample when I sign in", "de": "PommelExample beim Anmelden starten"},
+	Default: true,
+	Do:      []string{"--autostart", "on"},
+	Undo:    []string{"--autostart", "off"},
+}},
+```
+
 On Windows the installer needs a manifest that asks for administrator rights, linked in as a `.syso`, which a tool such as go-winres writes.
 
 The finished installer takes these switches:
