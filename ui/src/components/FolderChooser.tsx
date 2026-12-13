@@ -10,6 +10,7 @@ import { Badge } from '../glimstone/react/Badge';
 import { Button } from '../glimstone/react/Button';
 import { IconFolder } from './icons';
 import { TextField } from './TextField';
+import { emptyFolderSvg, Picture } from '../art/pictures';
 
 /** Whether path is root itself or lies below it, on either kind of separator. */
 export function underRoot(root: string, path: string): boolean {
@@ -170,7 +171,12 @@ export function FolderChooser({
             </button>
           ))}
           {folder && folder.entries.length === 0 && (
-            <p className="px-3 py-6 text-center text-subline text-stone-textMuted">{t('chooser.empty')}</p>
+            <div className="glim-empty">
+              <span className="glim-empty-glyph">
+                <Picture draw={emptyFolderSvg} className="glim-empty-art" />
+              </span>
+              <p className="glim-empty-title">{t('chooser.empty')}</p>
+            </div>
           )}
         </div>
 

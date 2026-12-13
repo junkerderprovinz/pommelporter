@@ -7,6 +7,7 @@ import { stays } from '../stays';
 import { Button } from '../glimstone/react/Button';
 import { IconExpand } from '../glimstone/react/glyphs';
 import { Page } from '../components/Page';
+import { installedSvg, Picture, uninstalledSvg } from '../art/pictures';
 
 export function Done({
   info,
@@ -50,6 +51,7 @@ export function Done({
       }
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+        <Picture draw={installed ? installedSvg : uninstalledSvg} className="pp-finish" />
         <p className="text-title font-semibold text-stone-text">
           {t(installed ? 'done.installed' : 'done.uninstalled', { name: info.name })}
         </p>

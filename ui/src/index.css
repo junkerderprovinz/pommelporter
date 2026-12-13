@@ -1,5 +1,6 @@
 @import './glimstone/tokens.css';
 @import './glimstone/tailwind-theme.css';
+@import './art/art.css';
 
 /* dist/ is committed; without this Tailwind would scan its own last output. */
 @source not "../dist";
@@ -8,17 +9,6 @@ html,
 body,
 #root {
   height: 100%;
-}
-
-/* The two halves of the app tile, lit from the left, on steps of the stone. */
-:root {
-  --tile-lit: var(--stone-surface);
-  --tile-shade: var(--stone-surface3);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --tile-lit: var(--stone-hover-raised);
-  }
 }
 
 /* A window without a frame is clear, and the card inside it is the window. */
@@ -52,4 +42,21 @@ input,
 .glim-window-button:disabled .glim-window-square {
   background-color: transparent;
   color: color-mix(in oklab, var(--stone-text) 38%, transparent);
+}
+
+/* The picture on the done page, under the logo and above its words. */
+.pp-finish {
+  display: block;
+  width: 8.5rem;
+}
+.pp-finish svg,
+.glim-empty-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.glim-empty-art {
+  display: inline-flex;
+  width: 6rem;
 }
