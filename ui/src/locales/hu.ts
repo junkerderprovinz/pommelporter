@@ -74,6 +74,7 @@ export const hu: Dict = {
   'done.kept': 'A beállításai és adatai megmaradtak.',
   'done.later': 'A(z) {name} az első indításkor maga tölti le: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Ez nem sikerült: {choice}',
   'reason.network': 'Nincs kapcsolat a szerverrel',
   'reason.server': 'A szerver hibával válaszolt',
   'reason.checksum': 'A letöltés nem egyezik az ellenőrzőösszegével',

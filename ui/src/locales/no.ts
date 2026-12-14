@@ -74,6 +74,7 @@ export const no: Dict = {
   'done.kept': 'Innstillingene og dataene dine er der fortsatt.',
   'done.later': '{name} laster ned {list} selv ved første oppstart.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Dette fungerte ikke: {choice}',
   'reason.network': 'Ingen forbindelse med serveren',
   'reason.server': 'Serveren svarte med en feil',
   'reason.checksum': 'Nedlastingen stemte ikke med kontrollsummen sin',

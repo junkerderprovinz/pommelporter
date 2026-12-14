@@ -74,6 +74,7 @@ export const is: Dict = {
   'done.kept': 'Stillingar og gögn þín eru enn til staðar.',
   'done.later': '{name} sækir {list} sjálft við fyrstu ræsingu.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Þetta tókst ekki: {choice}',
   'reason.network': 'Engin tenging við netþjóninn',
   'reason.server': 'Netþjónninn svaraði með villu',
   'reason.checksum': 'Niðurhalið passaði ekki við gátsummu sína',

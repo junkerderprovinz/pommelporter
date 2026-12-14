@@ -3,11 +3,14 @@
 package windows
 
 import (
-	"reflect"
+	"bytes"
 	"context"
+	"errors"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -618,5 +621,114 @@ func TestWaitingForAProgramThatNeverStartsEndsSoon(t *testing.T) {
 	waitForProgram(filepath.Join(t.TempDir(), "Prog.exe"), 200*time.Millisecond, 10*time.Second)
 	if waited := time.Since(began); waited > 2*time.Second {
 		t.Fatalf("waited %s", waited)
+	}
+}
+
+func TestAnAdminChoiceRunsWithTheInstallersRights(t *testing.T) {
+	p, _ := testPlatform(t)
+	var viaAdmin, viaPerson [][]string
+	p.admin = func(_ context.Context, exe string, args []string) error {
+		viaAdmin = append(viaAdmin, args)
+		return nil
+	}
+	p.program = func(exe string, args []string) error {
+		viaPerson = append(viaPerson, args)
+		return nil
+	}
+	app := setup.App{Choices: []setup.Choice{
+		{ID: "driver", Admin: true, Do: []string{"--driver", "on"}, Undo: []string{"--driver", "off"}},
+		{ID: "folders", Do: []string{"--file-manager", "on"}, Undo: []string{"--file-manager", "off"}},
+	}}
+	o := setup.Options{Choices: map[string]bool{"driver": true, "folders": true}}
+	p.doChoices(context.Background(), app, "Prog.exe", o)
+	p.undoChoices(context.Background(), app, "Prog.exe")
+
+	if want := [][]string{{"--driver", "on"}, {"--driver", "off"}}; !reflect.DeepEqual(viaAdmin, want) {
+		t.Errorf("with the installer's rights: %v, want %v", viaAdmin, want)
+	}
+	if want := [][]string{{"--file-manager", "on"}, {"--file-manager", "off"}}; !reflect.DeepEqual(viaPerson, want) {
+		t.Errorf("as the person: %v, want %v", viaPerson, want)
+	}
+}
+
+func TestAFailingAdminChoiceIsReportedAndTheRestStillRun(t *testing.T) {
+	p, _ := testPlatform(t)
+	var out bytes.Buffer
+	diagnostics = &out
+	t.Cleanup(func() { diagnostics = os.Stderr })
+	var ran []string
+	p.admin = func(_ context.Context, _ string, args []string) error {
+		ran = append(ran, args[0])
+		if args[0] == "--driver" {
+			return errors.New("exit status 1603")
+		}
+		return nil
+	}
+	app := setup.App{Choices: []setup.Choice{
+		{ID: "driver", Admin: true, Do: []string{"--driver"}},
+		{ID: "other", Admin: true, Do: []string{"--other"}},
+	}}
+	o := setup.Options{Choices: map[string]bool{"driver": true, "other": true}}
+	p.doChoices(context.Background(), app, "Prog.exe", o)
+
+	if want := []string{"--driver", "--other"}; !reflect.DeepEqual(ran, want) {
+		t.Errorf("ran %v, want %v", ran, want)
+	}
+	if got := out.String(); !strings.Contains(got, "driver") || !strings.Contains(got, "1603") {
+		t.Errorf("report = %q", got)
+	}
+}
+
+func TestAFailedChoiceReachesTheWindow(t *testing.T) {
+	p, _ := testPlatform(t)
+	diagnostics = io.Discard
+	t.Cleanup(func() { diagnostics = os.Stderr })
+	p.admin = func(context.Context, string, []string) error { return errors.New("exit status 1603") }
+	app := setup.App{Choices: []setup.Choice{{ID: "driver", Admin: true, Do: []string{"--driver"}}}}
+	failed := map[string]string{}
+	o := setup.Options{
+		Choices:      map[string]bool{"driver": true},
+		ChoiceFailed: func(id string, err error) { failed[id] = err.Error() },
+	}
+	p.doChoices(context.Background(), app, "Prog.exe", o)
+
+	if want := map[string]string{"driver": "exit status 1603"}; !reflect.DeepEqual(failed, want) {
+		t.Errorf("failed = %v, want %v", failed, want)
+	}
+}
+
+func TestAnAdminChoiceStartsTheProgramInItsFolder(t *testing.T) {
+	dir := t.TempDir()
+	exe := filepath.Join(dir, "Prog.exe")
+	data, err := os.ReadFile(os.Args[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(exe, data, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	marker := filepath.Join(t.TempDir(), "ran")
+	t.Setenv("PP_ADMIN_MARKER", marker)
+	if err := runAsAdmin(context.Background(), exe, []string{"-test.run=^TestAdminChoiceStandIn$"}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(marker)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want, _ := filepath.EvalSymlinks(dir); !strings.EqualFold(string(got), want) {
+		t.Errorf("worked in %q, want %q", got, want)
+	}
+}
+
+func TestAdminChoiceStandIn(t *testing.T) {
+	marker := os.Getenv("PP_ADMIN_MARKER")
+	if marker == "" {
+		t.Skip("runs only as the program of another test")
+	}
+	wd, _ := os.Getwd()
+	wd, _ = filepath.EvalSymlinks(wd)
+	if err := os.WriteFile(marker, []byte(wd), 0o644); err != nil {
+		t.Fatal(err)
 	}
 }

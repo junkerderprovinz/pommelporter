@@ -74,6 +74,7 @@ export const ms: Dict = {
   'done.kept': 'Tetapan dan data anda masih ada.',
   'done.later': '{name} akan memuat turun {list} sendiri apabila dimulakan buat kali pertama.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Ini tidak berjaya: {choice}',
   'reason.network': 'Tiada sambungan ke pelayan',
   'reason.server': 'Pelayan menjawab dengan ralat',
   'reason.checksum': 'Muat turun tidak sepadan dengan checksumnya',

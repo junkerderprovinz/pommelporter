@@ -3,7 +3,7 @@ import type { Choice, DirCheck, Info, Installer, Options as Choices } from '../b
 import { language, t, type Key } from '../i18n';
 import { Button } from '../glimstone/react/Button';
 import { InfoBubble } from '../glimstone/react/InfoBubble';
-import { Toggle } from '../glimstone/react/Toggle';
+import { Checkbox } from '../glimstone/react/Checkbox';
 import { FolderChooser } from '../components/FolderChooser';
 import { IconWarning } from '../components/icons';
 import { Page } from '../components/Page';
@@ -25,9 +25,22 @@ export function refusalText(check: DirCheck, name: string): string {
   return key ? t(key, { name }) : (check.detail ?? '');
 }
 
+/** A checkbox row of the window: its words flush with the labels above, its box at the right edge and level with the first line. */
+export const CHECKBOX_ROW = '-mx-[var(--space-3)] flex-row-reverse items-start justify-between text-[length:var(--text-body)] leading-5 [&>.glim-checkbox-box]:mt-px';
+
 /** A choice's text in the language the window speaks, else in English. */
 export function choiceLabel(choice: Choice, lang = language()): string {
   return choice.label[lang] ?? choice.label.en ?? choice.id;
+}
+
+/** A choice's info bubble in the language the window speaks, else in English; none when the app gives none. */
+export function choiceHint(choice: Choice, lang = language()): string | undefined {
+  return choice.hint?.[lang] ?? choice.hint?.en;
+}
+
+/** What the last page says about a choice that failed: the app's own words, else the choice's name. */
+export function choiceFailed(choice: Choice, lang = language()): string {
+  return choice.failed?.[lang] ?? choice.failed?.en ?? t('done.choiceFailed', { choice: choiceLabel(choice, lang) });
 }
 
 export function Options({
@@ -112,27 +125,38 @@ export function Options({
             )}
           </div>
         )}
-        <Toggle
-          className="justify-between"
-          label={t(linux ? 'options.menu' : 'options.startMenu')}
-          checked={choices.startMenu}
-          onChange={(startMenu) => onChange({ ...choices, startMenu })}
-        />
-        <Toggle
-          className="justify-between"
-          label={t('options.desktop')}
-          checked={choices.desktop}
-          onChange={(desktop) => onChange({ ...choices, desktop })}
-        />
-        {(info.choices ?? []).map((c) => (
-          <Toggle
-            key={c.id}
-            className="justify-between"
-            label={choiceLabel(c)}
-            checked={!!choices.choices?.[c.id]}
-            onChange={(on) => onChange({ ...choices, choices: { ...choices.choices, [c.id]: on } })}
+        <div className="flex flex-col gap-1">
+          <Checkbox
+            className={CHECKBOX_ROW}
+            label={t(linux ? 'options.menu' : 'options.startMenu')}
+            checked={choices.startMenu}
+            onChange={(startMenu) => onChange({ ...choices, startMenu })}
           />
-        ))}
+          <Checkbox
+            className={CHECKBOX_ROW}
+            label={t('options.desktop')}
+            checked={choices.desktop}
+            onChange={(desktop) => onChange({ ...choices, desktop })}
+          />
+          {(info.choices ?? []).map((c) => {
+            const on = !!choices.choices?.[c.id];
+            const set = (next: boolean) => onChange({ ...choices, choices: { ...choices.choices, [c.id]: next } });
+            const hint = choiceHint(c);
+            if (!hint) return <Checkbox key={c.id} className={CHECKBOX_ROW} label={choiceLabel(c)} checked={on} onChange={set} />;
+            // The bubble cannot sit inside the checkbox, which is a button, so the words stand beside a bare box.
+            return (
+              <div key={c.id} className="flex min-h-8 items-start justify-between gap-4 text-[length:var(--text-body)] leading-5">
+                <span className="flex items-center gap-1.5">
+                  <span className="cursor-pointer" onClick={() => set(!on)}>
+                    {choiceLabel(c)}
+                  </span>
+                  <InfoBubble tip={hint} />
+                </span>
+                <Checkbox slim className="mt-px" label={choiceLabel(c)} checked={on} onChange={set} />
+              </div>
+            );
+          })}
+        </div>
       </div>
       {choosing && (
         <FolderChooser

@@ -1,6 +1,7 @@
 package setup
 
 import (
+	"encoding/json"
 	"reflect"
 	"testing"
 )
@@ -37,5 +38,20 @@ func TestChoicesOnByDefaultAreTickedWhereTheyApply(t *testing.T) {
 	}
 	if got := (App{Choices: []Choice{{ID: "folders"}}}).DefaultChoices("linux"); got != nil {
 		t.Fatalf("none on by default, got %v", got)
+	}
+}
+
+func TestAChoiceGivesTheWindowItsWords(t *testing.T) {
+	c := Choice{ID: "driver", Label: map[string]string{"en": "Driver"}, Admin: true, Hint: map[string]string{"en": "A driver."}, Failed: map[string]string{"en": "No driver."}}
+	b, err := json.Marshal(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `{"id":"driver","label":{"en":"Driver"},"hint":{"en":"A driver."},"failed":{"en":"No driver."}}`; string(b) != want {
+		t.Errorf("got %s, want %s", b, want)
+	}
+	b, _ = json.Marshal(Choice{ID: "folders"})
+	if want := `{"id":"folders","label":null}`; string(b) != want {
+		t.Errorf("got %s, want %s", b, want)
 	}
 }

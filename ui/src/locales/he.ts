@@ -74,6 +74,7 @@ export const he: Dict = {
   'done.kept': 'ההגדרות והנתונים שלך עדיין שם.',
   'done.later': '{name} יוריד בעצמו את {list} בהפעלה הראשונה.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'זה לא הצליח: {choice}',
   'reason.network': 'אין חיבור לשרת',
   'reason.server': 'השרת השיב בשגיאה',
   'reason.checksum': 'ההורדה לא תאמה את סכום הביקורת שלה',

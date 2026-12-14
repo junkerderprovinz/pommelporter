@@ -3,6 +3,7 @@
 package windows
 
 import (
+	"context"
 	"crypto/rand"
 	"encoding/binary"
 	"encoding/hex"
@@ -93,6 +94,7 @@ func testPlatform(t *testing.T) (*platform, *fakeTasks) {
 		},
 		schtasks: tasks.run,
 		program:  func(string, []string) error { return nil },
+		admin:    func(context.Context, string, []string) error { return nil },
 	}, tasks
 }
 

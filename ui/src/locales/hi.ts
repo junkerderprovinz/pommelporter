@@ -74,6 +74,7 @@ export const hi: Dict = {
   'done.kept': 'आपकी सेटिंग्स और डेटा अब भी मौजूद हैं।',
   'done.later': '{name} पहली बार शुरू होने पर {list} खुद डाउनलोड कर लेगा।',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'यह नहीं हो पाया: {choice}',
   'reason.network': 'सर्वर से कनेक्शन नहीं है',
   'reason.server': 'सर्वर ने त्रुटि के साथ जवाब दिया',
   'reason.checksum': 'डाउनलोड अपने चेकसम से मेल नहीं खाया',

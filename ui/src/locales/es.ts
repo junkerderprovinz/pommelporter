@@ -74,6 +74,7 @@ export const es: Dict = {
   'done.kept': 'Tu configuración y tus datos siguen ahí.',
   'done.later': '{name} descargará {list} por su cuenta la primera vez que se inicie.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Esto no ha funcionado: {choice}',
   'reason.network': 'No hay conexión con el servidor',
   'reason.server': 'El servidor respondió con un error',
   'reason.checksum': 'La descarga no coincide con su suma de comprobación',

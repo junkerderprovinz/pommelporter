@@ -90,6 +90,9 @@ func (s *Installer) Install(o setup.Options) {
 		if !setup.ValidLanguage(o.Language) {
 			o.Language = ""
 		}
+		o.ChoiceFailed = func(id string, err error) {
+			s.app.Event.Emit(progressEvent, map[string]string{"choice": id, "error": err.Error()})
+		}
 		if err := s.p.Install(ctx, s.a, o, report); err != nil {
 			return err
 		}

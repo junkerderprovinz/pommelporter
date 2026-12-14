@@ -74,6 +74,7 @@ export const uk: Dict = {
   'done.kept': 'Ваші налаштування й дані на місці.',
   'done.later': '{name} сам завантажить {list} під час першого запуску.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Це не вдалося: {choice}',
   'reason.network': "Немає з'єднання із сервером",
   'reason.server': 'Сервер відповів помилкою',
   'reason.checksum': 'Завантажений файл не збігся з контрольною сумою',

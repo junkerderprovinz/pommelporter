@@ -74,6 +74,7 @@ export const fi: Dict = {
   'done.kept': 'Asetuksesi ja tietosi ovat yhä tallessa.',
   'done.later': 'Sovellus {name} lataa itse ensimmäisellä käynnistyskerralla: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Tämä ei onnistunut: {choice}',
   'reason.network': 'Ei yhteyttä palvelimeen',
   'reason.server': 'Palvelin vastasi virheellä',
   'reason.checksum': 'Ladattu tiedosto ei vastannut tarkistussummaansa',

@@ -74,6 +74,7 @@ export const ja: Dict = {
   'done.kept': '設定とデータはそのまま残っています。',
   'done.later': '{list} は {name} の初回起動時に自動でダウンロードされます。',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'うまくいきませんでした: {choice}',
   'reason.network': 'サーバーに接続できません',
   'reason.server': 'サーバーがエラーを返しました',
   'reason.checksum': 'ダウンロードしたファイルがチェックサムと一致しません',

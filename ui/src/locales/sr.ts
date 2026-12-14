@@ -74,6 +74,7 @@ export const sr: Dict = {
   'done.kept': 'Ваша подешавања и подаци су и даље ту.',
   'done.later': '{name} ће при првом покретању сам преузети {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Ово није успело: {choice}',
   'reason.network': 'Нема везе са сервером',
   'reason.server': 'Сервер је одговорио грешком',
   'reason.checksum': 'Преузимање се не поклапа са својим контролним збиром',

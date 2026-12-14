@@ -74,6 +74,7 @@ export const nl: Dict = {
   'done.kept': 'Je instellingen en gegevens zijn er nog.',
   'done.later': '{name} downloadt {list} zelf bij de eerste start.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Dit is niet gelukt: {choice}',
   'reason.network': 'Geen verbinding met de server',
   'reason.server': 'De server antwoordde met een fout',
   'reason.checksum': 'De download kwam niet overeen met zijn controlesom',

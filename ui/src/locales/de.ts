@@ -74,6 +74,7 @@ export const de: Dict = {
   'done.kept': 'Deine Einstellungen und Daten sind noch da.',
   'done.later': '{name} lädt {list} beim ersten Start selbst herunter.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Das hat nicht geklappt: {choice}',
   'reason.network': 'Keine Verbindung zum Server',
   'reason.server': 'Der Server hat mit einem Fehler geantwortet',
   'reason.checksum': 'Der Download passte nicht zu seiner Prüfsumme',

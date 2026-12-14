@@ -93,6 +93,10 @@ export function App({ installer, info, defaults }: { installer: Installer; info:
           <Done
             info={info}
             later={leftForLater(run)}
+            failed={(info.choices ?? []).flatMap((choice) => {
+              const error = run.failedChoices[choice.id];
+              return error === undefined ? [] : [{ choice, error }];
+            })}
             onLaunch={async () => {
               await installer.launch();
               quit();

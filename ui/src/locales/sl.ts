@@ -74,6 +74,7 @@ export const sl: Dict = {
   'done.kept': 'Vaše nastavitve in podatki so še vedno tam.',
   'done.later': '{name} bo ob prvem zagonu sam prenesel {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'To ni uspelo: {choice}',
   'reason.network': 'Ni povezave s strežnikom',
   'reason.server': 'Strežnik je odgovoril z napako',
   'reason.checksum': 'Prenos se ne ujema s svojo kontrolno vsoto',

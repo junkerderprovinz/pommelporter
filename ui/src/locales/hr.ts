@@ -74,6 +74,7 @@ export const hr: Dict = {
   'done.kept': 'Vaše postavke i podaci i dalje su tu.',
   'done.later': '{name} će pri prvom pokretanju sam preuzeti {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Ovo nije uspjelo: {choice}',
   'reason.network': 'Nema veze s poslužiteljem',
   'reason.server': 'Poslužitelj je odgovorio pogreškom',
   'reason.checksum': 'Preuzimanje se ne podudara sa svojim kontrolnim zbrojem',

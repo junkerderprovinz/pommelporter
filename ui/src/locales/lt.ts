@@ -74,6 +74,7 @@ export const lt: Dict = {
   'done.kept': 'Jūsų nustatymai ir duomenys liko vietoje.',
   'done.later': 'Pirmą kartą paleistas {name} pats atsisiųs: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Tai nepavyko: {choice}',
   'reason.network': 'Nėra ryšio su serveriu',
   'reason.server': 'Serveris atsakė klaida',
   'reason.checksum': 'Atsisiųstas failas neatitiko kontrolinės sumos',

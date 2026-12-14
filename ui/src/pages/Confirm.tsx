@@ -3,7 +3,8 @@ import type { Info, Removal } from '../bridge';
 import { t } from '../i18n';
 import { stays } from '../stays';
 import { Button } from '../glimstone/react/Button';
-import { Toggle } from '../glimstone/react/Toggle';
+import { Checkbox } from '../glimstone/react/Checkbox';
+import { CHECKBOX_ROW } from './Options';
 import { Page } from '../components/Page';
 
 function List({ title, children }: { title: string; children: ReactNode }) {
@@ -75,8 +76,8 @@ export function Confirm({
           </List>
         </div>
         {!linux && (
-          <Toggle
-            className="justify-between"
+          <Checkbox
+            className={CHECKBOX_ROW}
             label={t('confirm.windowData', { name: info.name })}
             checked={removal.windowData}
             onChange={(windowData) => onChange({ ...removal, windowData })}

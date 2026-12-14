@@ -74,6 +74,7 @@ export const fa: Dict = {
   'done.kept': 'تنظیمات و داده‌های شما هنوز سر جایشان هستند.',
   'done.later': '{name} در اولین اجرا خودش {list} را دانلود می‌کند.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'این کار انجام نشد: {choice}',
   'reason.network': 'اتصالی به سرور برقرار نیست',
   'reason.server': 'سرور با خطا پاسخ داد',
   'reason.checksum': 'فایل دانلودشده با چک‌سام خود مطابقت ندارد',

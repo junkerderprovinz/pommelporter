@@ -74,6 +74,7 @@ export const pl: Dict = {
   'done.kept': 'Twoje ustawienia i dane nadal tam są.',
   'done.later': '{name} sam pobierze {list} przy pierwszym uruchomieniu.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'To się nie udało: {choice}',
   'reason.network': 'Brak połączenia z serwerem',
   'reason.server': 'Serwer odpowiedział błędem',
   'reason.checksum': 'Pobrany plik nie zgadza się ze swoją sumą kontrolną',

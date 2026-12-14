@@ -74,6 +74,7 @@ export const en = {
   'done.kept': 'Your settings and data are still there.',
   'done.later': '{name} downloads {list} itself when it first starts.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'This did not work: {choice}',
   'reason.network': 'No connection to the server',
   'reason.server': 'The server answered with an error',
   'reason.checksum': "The download didn't match its checksum",

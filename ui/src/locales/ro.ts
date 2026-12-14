@@ -74,6 +74,7 @@ export const ro: Dict = {
   'done.kept': 'Setările și datele tale sunt încă acolo.',
   'done.later': '{name} va descărca singur {list} la prima pornire.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Asta nu a reușit: {choice}',
   'reason.network': 'Nu există conexiune la server',
   'reason.server': 'Serverul a răspuns cu o eroare',
   'reason.checksum': 'Descărcarea nu se potrivește cu suma ei de control',

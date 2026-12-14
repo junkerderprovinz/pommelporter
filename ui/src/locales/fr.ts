@@ -74,6 +74,7 @@ export const fr: Dict = {
   'done.kept': 'Vos réglages et vos données sont toujours là.',
   'done.later': '{name} téléchargera {list} lui-même à son premier démarrage.',
   'done.reason': '{component} : {reason}',
+  'done.choiceFailed': 'Cela n’a pas fonctionné : {choice}',
   'reason.network': 'Pas de connexion au serveur',
   'reason.server': 'Le serveur a répondu par une erreur',
   'reason.checksum': 'Le téléchargement ne correspond pas à sa somme de contrôle',

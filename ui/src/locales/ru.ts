@@ -74,6 +74,7 @@ export const ru: Dict = {
   'done.kept': 'Ваши настройки и данные на месте.',
   'done.later': '{name} сам загрузит {list} при первом запуске.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Это не удалось: {choice}',
   'reason.network': 'Нет соединения с сервером',
   'reason.server': 'Сервер ответил ошибкой',
   'reason.checksum': 'Загруженный файл не совпал с контрольной суммой',

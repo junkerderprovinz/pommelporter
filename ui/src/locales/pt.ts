@@ -74,6 +74,7 @@ export const pt: Dict = {
   'done.kept': 'As suas definições e dados continuam lá.',
   'done.later': 'O {name} transfere {list} por si próprio no primeiro arranque.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Isto não funcionou: {choice}',
   'reason.network': 'Sem ligação ao servidor',
   'reason.server': 'O servidor respondeu com um erro',
   'reason.checksum': 'A transferência não corresponde à sua soma de verificação',

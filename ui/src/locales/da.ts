@@ -74,6 +74,7 @@ export const da: Dict = {
   'done.kept': 'Dine indstillinger og data er der stadig.',
   'done.later': '{name} henter selv {list}, når det starter første gang.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Det lykkedes ikke: {choice}',
   'reason.network': 'Ingen forbindelse til serveren',
   'reason.server': 'Serveren svarede med en fejl',
   'reason.checksum': 'Downloadet passede ikke med sin kontrolsum',

@@ -44,6 +44,9 @@ type platform struct {
 	// program runs the installed program with args as the person signed in
 	// and waits for it to end.
 	program func(exe string, args []string) error
+	// admin runs the installed program with args and the installer's rights
+	// and waits for it to end.
+	admin func(ctx context.Context, exe string, args []string) error
 }
 
 // New returns the Windows platform.
@@ -62,6 +65,7 @@ func New() setup.Platform {
 		},
 		schtasks: runSchtasks,
 		program:  runAsPerson,
+		admin:    runAsAdmin,
 	}
 }
 
@@ -218,9 +222,7 @@ func (p *platform) Install(ctx context.Context, app setup.App, o setup.Options, 
 	// The app's own choices change things outside its folder, such as which
 	// program opens folders. They are the person's to have, so one that fails
 	// leaves the install as it is.
-	for _, args := range app.Ticked("windows", o) {
-		_ = p.program(exe, args)
-	}
+	p.doChoices(ctx, app, exe, o)
 
 	// The program works without the task, it only stays at this version, so
 	// a folder that cannot be made safe does not fail the install. A task
@@ -232,6 +234,42 @@ func (p *platform) Install(ctx context.Context, app setup.App, o setup.Options, 
 	}
 	p.createTask(app, exe, writer)
 	return nil
+}
+
+// doChoices runs the program for each choice o ticked.
+func (p *platform) doChoices(ctx context.Context, app setup.App, exe string, o setup.Options) {
+	for _, c := range app.ChoicesOn("windows") {
+		if !o.Choices[c.ID] || len(c.Do) == 0 {
+			continue
+		}
+		if err := p.runChoice(ctx, exe, c, c.Do); err != nil && o.ChoiceFailed != nil {
+			o.ChoiceFailed(c.ID, err)
+		}
+	}
+}
+
+// undoChoices runs the program to take back every choice, ticked or not.
+func (p *platform) undoChoices(ctx context.Context, app setup.App, exe string) {
+	for _, c := range app.ChoicesOn("windows") {
+		if len(c.Undo) > 0 {
+			_ = p.runChoice(ctx, exe, c, c.Undo)
+		}
+	}
+}
+
+// runChoice runs the program with args for c. A choice that fails goes to
+// diagnostics and does not stop the install or the uninstall.
+func (p *platform) runChoice(ctx context.Context, exe string, c setup.Choice, args []string) error {
+	var err error
+	if c.Admin {
+		err = p.admin(ctx, exe, args)
+	} else {
+		err = p.program(exe, args)
+	}
+	if err != nil {
+		fmt.Fprintf(diagnostics, "%s: %v\n", c.ID, err)
+	}
+	return err
 }
 
 // placeFiles makes dir safe, then puts the payload and the uninstaller in it
@@ -443,9 +481,7 @@ func (p *platform) Uninstall(ctx context.Context, app setup.App, r setup.Removal
 	report(setup.StepRemove)
 	// What the choices changed outside the folder goes back while the program
 	// is still there to do it.
-	for _, args := range app.Undos("windows") {
-		_ = p.program(exe, args)
-	}
+	p.undoChoices(ctx, app, exe)
 	p.deleteTask(app)
 	var errs []error
 	keep := func(err error) {

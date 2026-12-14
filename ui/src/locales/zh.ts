@@ -74,6 +74,7 @@ export const zh: Dict = {
   'done.kept': '你的设置和数据都还在。',
   'done.later': '{name} 首次启动时会自行下载 {list}。',
   'done.reason': '{component}：{reason}',
+  'done.choiceFailed': '此项未成功：{choice}',
   'reason.network': '无法连接到服务器',
   'reason.server': '服务器返回了错误',
   'reason.checksum': '下载的文件与校验和不符',

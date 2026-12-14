@@ -56,6 +56,10 @@ export interface Choice {
   id: string;
   /** The text beside the tick by language code. */
   label: Record<string, string>;
+  /** The text of the info bubble beside the label by language code. */
+  hint?: Record<string, string>;
+  /** What the last page says when the choice fails, by language code. */
+  failed?: Record<string, string>;
 }
 
 /** The choices on the options page, as setup.Options. */
@@ -115,7 +119,7 @@ export interface Fetched {
 }
 
 /** The "progress" event: a step as it starts, a component as it moves on, or the error that ended the run. */
-export type Progress = { step: string } | { error: string } | Fetched;
+export type Progress = { step: string } | { error: string } | { choice: string; error: string } | Fetched;
 
 export interface Installer {
   info(): Promise<Info>;

@@ -167,6 +167,8 @@ Choices: []pommelporter.Choice{{
 }},
 ```
 
+Something only an administrator may set up, such as a driver, takes `Admin: true`. Its `Do` and `Undo` then run with the installer's administrator rights instead of as the person signed in, which is the only way they work in a silent install on a machine with nobody signed in. `Hint` puts an info bubble beside the label, by language code, for what the choice does and why. A choice that fails leaves the install as it is: the last page says so in the words of `Failed`, or names the choice when it has none, with the error under Details, and a silent install reports it on stderr.
+
 On Windows the installer needs a manifest that asks for administrator rights, linked in as a `.syso`, which a tool such as go-winres writes.
 
 The finished installer takes these switches:

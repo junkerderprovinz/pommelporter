@@ -74,6 +74,7 @@ export const th: Dict = {
   'done.kept': 'การตั้งค่าและข้อมูลของคุณยังอยู่ครบ',
   'done.later': '{name} จะดาวน์โหลด {list} เองเมื่อเปิดครั้งแรก',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'ขั้นตอนนี้ไม่สำเร็จ: {choice}',
   'reason.network': 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้',
   'reason.server': 'เซิร์ฟเวอร์ตอบกลับด้วยข้อผิดพลาด',
   'reason.checksum': 'ไฟล์ที่ดาวน์โหลดไม่ตรงกับเช็กซัม',

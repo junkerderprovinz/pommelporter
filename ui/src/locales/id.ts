@@ -74,6 +74,7 @@ export const id: Dict = {
   'done.kept': 'Pengaturan dan data Anda masih ada.',
   'done.later': '{name} akan mengunduh {list} sendiri saat pertama dijalankan.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Ini tidak berhasil: {choice}',
   'reason.network': 'Tidak ada koneksi ke server',
   'reason.server': 'Server menjawab dengan galat',
   'reason.checksum': 'Unduhan tidak cocok dengan checksum-nya',

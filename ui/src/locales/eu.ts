@@ -74,6 +74,7 @@ export const eu: Dict = {
   'done.kept': 'Zure ezarpenak eta datuak hor daude oraindik.',
   'done.later': '{name} lehen abioan bere kabuz deskargatuko du: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Honek ez du funtzionatu: {choice}',
   'reason.network': 'Ez dago konexiorik zerbitzariarekin',
   'reason.server': 'Zerbitzariak errore batekin erantzun du',
   'reason.checksum': 'Deskarga ez dator bat bere kontrol-baturarekin',

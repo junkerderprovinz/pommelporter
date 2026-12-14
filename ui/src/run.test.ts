@@ -30,6 +30,13 @@ describe('a run', () => {
     expect(run.error).toBe('disk full');
   });
 
+  it('notes a failed choice and carries on', () => {
+    const run = advance(advance(steps(), { step: 'files' }), { choice: 'driver', error: 'exit status 1603' });
+    expect(run.error).toBeNull();
+    expect(stepState(run, 1)).toBe('running');
+    expect(run.failedChoices).toEqual({ driver: 'exit status 1603' });
+  });
+
   it('fails the first step on an error before any step started', () => {
     const run = advance(steps(), { error: 'refused' });
     expect(stepState(run, 0)).toBe('failed');

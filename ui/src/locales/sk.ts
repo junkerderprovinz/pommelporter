@@ -74,6 +74,7 @@ export const sk: Dict = {
   'done.kept': 'Vaše nastavenia a údaje tu zostali.',
   'done.later': '{name} si pri prvom spustení sám stiahne {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Toto sa nepodarilo: {choice}',
   'reason.network': 'Žiadne spojenie so serverom',
   'reason.server': 'Server odpovedal chybou',
   'reason.checksum': 'Stiahnutý súbor nezodpovedá kontrolnému súčtu',

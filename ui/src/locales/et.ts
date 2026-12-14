@@ -74,6 +74,7 @@ export const et: Dict = {
   'done.kept': 'Sinu seaded ja andmed on alles.',
   'done.later': '{name} laadib esimesel käivitamisel ise alla: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'See ei õnnestunud: {choice}',
   'reason.network': 'Ühendus serveriga puudub',
   'reason.server': 'Server vastas veaga',
   'reason.checksum': 'Allalaaditud fail ei vasta kontrollsummale',

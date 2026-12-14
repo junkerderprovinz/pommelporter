@@ -130,9 +130,10 @@ type Stay struct {
 // Choice is a tick of the app's own on the options page, for something the
 // installed program does itself, such as taking over a file type. After an
 // install the program runs once with Do for each ticked choice, as the person
-// signed in; before an uninstall it runs with Undo for every choice, ticked
-// or not, so nothing it changed outside its folder outlives it. Do and Undo
-// must be quick, show no window and do nothing when there is nothing to do.
+// signed in, or with the installer's rights for an Admin choice; before an
+// uninstall it runs with Undo for every choice, ticked or not, so nothing it
+// changed outside its folder outlives it. Do and Undo must be quick, show no
+// window and do nothing when there is nothing to do.
 type Choice struct {
 	// ID names the choice in the options the window sends.
 	ID string
@@ -148,6 +149,19 @@ type Choice struct {
 	Default bool
 	Do      []string
 	Undo    []string
+	// Admin runs Do and Undo with the installer's administrator rights
+	// instead of as the person signed in, for something only an
+	// administrator may set up, such as a driver. On Linux it changes
+	// nothing, since the installer runs both ways with its own rights.
+	Admin bool
+	// Hint is the text of the info bubble beside the label, by language
+	// code and with "en" for a language it lacks, such as what the choice
+	// does and why it needs an administrator.
+	Hint map[string]string
+	// Failed is what the last page says when Do fails, by language code and
+	// with "en" for a language it lacks, such as what the app cannot do
+	// without it and where to get it.
+	Failed map[string]string
 }
 
 // Legacy names the registry keys of earlier installers, relative to

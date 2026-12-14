@@ -74,6 +74,7 @@ export const sv: Dict = {
   'done.kept': 'Dina inställningar och data finns kvar.',
   'done.later': '{name} hämtar {list} själv vid första starten.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Det här gick inte: {choice}',
   'reason.network': 'Ingen anslutning till servern',
   'reason.server': 'Servern svarade med ett fel',
   'reason.checksum': 'Nedladdningen stämde inte med sin kontrollsumma',

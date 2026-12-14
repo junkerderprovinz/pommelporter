@@ -74,6 +74,7 @@ export const tr: Dict = {
   'done.kept': 'Ayarlarınız ve verileriniz hâlâ yerinde.',
   'done.later': '{name}, ilk açılışta şunları kendisi indirecek: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Bu işlem başarısız oldu: {choice}',
   'reason.network': 'Sunucuya bağlantı yok',
   'reason.server': 'Sunucu bir hatayla yanıt verdi',
   'reason.checksum': 'İndirilen dosya sağlama toplamıyla eşleşmedi',

@@ -74,6 +74,7 @@ export const ar: Dict = {
   'done.kept': 'إعداداتك وبياناتك ما زالت موجودة.',
   'done.later': 'سيُنزّل {name} بنفسه {list} عند تشغيله أول مرة.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'لم ينجح هذا: {choice}',
   'reason.network': 'لا يوجد اتصال بالخادم',
   'reason.server': 'ردّ الخادم بخطأ',
   'reason.checksum': 'التنزيل لا يطابق المجموع الاختباري',

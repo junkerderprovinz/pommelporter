@@ -74,6 +74,7 @@ export const lv: Dict = {
   'done.kept': 'Jūsu iestatījumi un dati joprojām ir vietā.',
   'done.later': '{name} pirmajā palaišanā pats lejupielādēs: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Tas neizdevās: {choice}',
   'reason.network': 'Nav savienojuma ar serveri',
   'reason.server': 'Serveris atbildēja ar kļūdu',
   'reason.checksum': 'Lejupielāde neatbilda savai kontrolsummai',

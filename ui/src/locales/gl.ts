@@ -74,6 +74,7 @@ export const gl: Dict = {
   'done.kept': 'A túa configuración e os teus datos seguen aí.',
   'done.later': '{name} descargará {list} pola súa conta a primeira vez que se inicie.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Isto non funcionou: {choice}',
   'reason.network': 'Non hai conexión co servidor',
   'reason.server': 'O servidor respondeu cun erro',
   'reason.checksum': 'A descarga non coincide coa súa suma de verificación',

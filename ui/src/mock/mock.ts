@@ -8,6 +8,8 @@
 //   refuse=<code>                           the default folder is refused with a DirCheck code
 //   fail=<step>                             the run stops with an error at that step
 //   hold=<step>                             the run waits at that step, for screenshots
+//   admin=1                                 an app's own tick that runs as administrator, with a hint
+//   failChoice=<id>                         that ticked choice fails after register (driver or folders)
 //   components=1                            the install fetches three components after the program
 //   run=1                                   the installed program fetches one more, d, by itself
 //   failComponent=<id>                      that component fails and is left for the app (a, b, c or d)
@@ -58,6 +60,7 @@ export function mockInstaller(query: URLSearchParams): Installer {
   const listed: Component[] = [...components.map(({ id, name }) => ({ id, name })), ...runComponent];
   const failComponent = query.get('failComponent');
   const holdComponent = query.get('holdComponent');
+  const failChoice = query.get('failChoice');
   let skip = false;
 
   const defaultDir = linux ? `/home/jdp/.local/share/com.junkerderprovinz.${app.name.toLowerCase()}` : `C:\\Program Files\\${app.name}`;
@@ -75,10 +78,17 @@ export function mockInstaller(query: URLSearchParams): Installer {
     mode: uninstall ? 'uninstall' : 'install',
     platform: linux ? 'linux' : 'windows',
     frameless: !linux,
-    // ?choice shows an app's own tick, ?stays an app's own words for what an
-    // uninstall leaves.
+    // ?choice shows an app's own tick, ?admin one that needs an administrator,
+    // ?stays an app's own words for what an uninstall leaves.
     stays: query.has('stays') ? { de: { item: 'Deine Einstellungen, Verknüpfungen, Farben und Schlagworte', note: 'Deine Einstellungen, Verknüpfungen, Farben und Schlagworte sind noch da.' } } : null,
-    choices: query.has('choice') ? [{ id: 'folders', label: { de: 'Als Standard-Dateimanager festlegen', en: 'Make it the default file manager' } }] : null,
+    choices: query.has('choice') || query.has('admin')
+      ? [
+          ...(query.has('choice') ? [{ id: 'folders', label: { de: 'Als Standard-Dateimanager festlegen', en: 'Make it the default file manager' } }] : []),
+          ...(query.has('admin')
+            ? [{ id: 'driver', label: { de: 'Als Administrator installieren (wichtig)', en: 'Install as administrator (important)' }, hint: { de: 'Installiert den Treiber für virtuelle Laufwerke, falls er fehlt. Er muss als Administrator installiert werden, damit alles funktioniert: Er hängt sich in das Dateisystem von Windows ein, und Windows installiert Treiber nur mit Administratorrechten. Der Installer läuft schon als Administrator und richtet ihn deshalb gleich mit ein.', en: 'Installs the virtual drive driver if it is missing. It has to be installed as administrator so everything works: it hooks into the Windows file system, and Windows only installs drivers with administrator rights. The installer already runs as administrator, so it sets the driver up along with the program.' }, failed: { de: 'Der Treiber für virtuelle Laufwerke ließ sich nicht installieren. Das Programm läuft, öffnet Abbilder aber erst als Laufwerk, wenn du den Treiber selbst installierst.', en: 'The virtual drive driver could not be installed. The program runs, but it only opens images as drives once you install the driver yourself.' } }]
+            : []),
+        ]
+      : null,
     existing: hasExisting ? { version: uninstall ? '2.2.0' : '2.1.0', dir: defaultDir } : null,
     components: listed,
   };
@@ -162,6 +172,7 @@ export function mockInstaller(query: URLSearchParams): Installer {
       emit({ step });
       if (step === 'components' && !(await fetchComponents())) return;
       await pause(STEP_MS);
+      if (step === 'register' && failChoice) emit({ choice: failChoice, error: `${app.name}.exe --${failChoice}: exit status 1603` });
       if (step === hold) return;
       if (step === fail) {
         emit({ error: `open ${defaultDir}\\${app.name}.exe: The process cannot access the file because it is being used by another process.` });
@@ -181,7 +192,7 @@ export function mockInstaller(query: URLSearchParams): Installer {
 
   return {
     info: () => later(() => info),
-    defaults: () => later((): Options => ({ dir: defaultDir, startMenu: true, desktop: true, language: '' })),
+    defaults: () => later((): Options => ({ dir: defaultDir, startMenu: true, desktop: true, language: '', ...(query.has('admin') && { choices: { driver: true } }) })),
     checkDir: (dir) => later(() => checkDir(dir)),
     listDir: (path) => later(() => listDir(path)),
     makeDir: (parent, name) =>

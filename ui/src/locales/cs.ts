@@ -74,6 +74,7 @@ export const cs: Dict = {
   'done.kept': 'Vaše nastavení a data tu zůstala.',
   'done.later': '{name} si při prvním spuštění sám stáhne {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Tohle se nepovedlo: {choice}',
   'reason.network': 'Žádné spojení se serverem',
   'reason.server': 'Server odpověděl chybou',
   'reason.checksum': 'Stažený soubor neodpovídá kontrolnímu součtu',

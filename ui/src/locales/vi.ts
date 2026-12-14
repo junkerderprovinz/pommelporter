@@ -74,6 +74,7 @@ export const vi: Dict = {
   'done.kept': 'Cài đặt và dữ liệu của bạn vẫn còn đó.',
   'done.later': '{name} sẽ tự tải {list} khi khởi động lần đầu.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Việc này không thành công: {choice}',
   'reason.network': 'Không kết nối được với máy chủ',
   'reason.server': 'Máy chủ trả về lỗi',
   'reason.checksum': 'Tệp tải về không khớp với mã kiểm tra',

@@ -74,6 +74,7 @@ export const bg: Dict = {
   'done.kept': 'Настройките и данните ви са все още там.',
   'done.later': '{name} сам ще изтегли {list} при първото си стартиране.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Това не се получи: {choice}',
   'reason.network': 'Няма връзка със сървъра',
   'reason.server': 'Сървърът отговори с грешка',
   'reason.checksum': 'Изтеглянето не съвпада с контролната си сума',

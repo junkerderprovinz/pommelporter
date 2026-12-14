@@ -74,6 +74,7 @@ export const ko: Dict = {
   'done.kept': '설정과 데이터는 그대로 남아 있습니다.',
   'done.later': '{list}은(는) {name}을(를) 처음 실행할 때 자동으로 다운로드됩니다.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': '이 작업이 실패했습니다: {choice}',
   'reason.network': '서버에 연결할 수 없습니다',
   'reason.server': '서버가 오류로 응답했습니다',
   'reason.checksum': '다운로드한 파일이 체크섬과 일치하지 않습니다',

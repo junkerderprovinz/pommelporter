@@ -3,6 +3,13 @@
 package windows
 
 import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"path/filepath"
 	"strings"
 	"syscall"
 	"time"
@@ -68,4 +75,31 @@ func countProcesses(exe string) int {
 		windows.CloseHandle(proc)
 	}
 	return n
+}
+
+// diagnostics takes the lines that tell why a choice failed.
+var diagnostics io.Writer = os.Stderr
+
+// choiceTimeout is how long a choice run with the installer's rights may take
+// before it is ended.
+const choiceTimeout = 15 * time.Minute
+
+// runAsAdmin runs exe with args in its own folder, with the installer's
+// rights and without a window, and waits for it to end.
+func runAsAdmin(ctx context.Context, exe string, args []string) error {
+	ctx, cancel := context.WithTimeout(ctx, choiceTimeout)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, exe, args...)
+	cmd.Dir = filepath.Dir(exe)
+	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: windows.CREATE_NO_WINDOW}
+	// A program it started may hold the output open after it has been ended.
+	cmd.WaitDelay = 5 * time.Second
+	command := filepath.Base(exe) + " " + strings.Join(args, " ")
+	if err := cmd.Run(); err != nil {
+		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+			return fmt.Errorf("%s was ended after %v", command, choiceTimeout)
+		}
+		return fmt.Errorf("%s: %w", command, err)
+	}
+	return nil
 }

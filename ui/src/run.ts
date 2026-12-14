@@ -29,6 +29,8 @@ export interface Run {
   error: string | null;
   /** The components to fetch by id, in the order they are fetched. */
   fetches: Record<string, Fetch>;
+  /** Why each ticked choice that failed did, by id. The install carries on without it. */
+  failedChoices: Record<string, string>;
 }
 
 /** A component whose turn has not come yet. */
@@ -52,10 +54,13 @@ export function plannedSteps(mode: Mode, platform: string, components = false): 
 export function startRun(steps: string[], components: string[] = []): Run {
   const fetches: Record<string, Fetch> = {};
   for (const id of components) fetches[id] = WAITING;
-  return { steps, current: -1, finished: false, error: null, fetches };
+  return { steps, current: -1, finished: false, error: null, fetches, failedChoices: {} };
 }
 
 export function advance(run: Run, event: Progress): Run {
+  if ('choice' in event) {
+    return { ...run, failedChoices: { ...run.failedChoices, [event.choice]: event.error } };
+  }
   if ('error' in event && !('component' in event)) {
     // A refusal before the first step still fails a row, so the list shows where it stopped.
     return { ...run, current: Math.max(run.current, 0), error: event.error };

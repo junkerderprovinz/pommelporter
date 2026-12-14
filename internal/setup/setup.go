@@ -47,6 +47,9 @@ type Choice struct {
 	Default   bool              `json:"-"`
 	Do        []string          `json:"-"`
 	Undo      []string          `json:"-"`
+	Admin     bool              `json:"-"`
+	Hint      map[string]string `json:"hint,omitempty"`
+	Failed    map[string]string `json:"failed,omitempty"`
 }
 
 // ChoicesOn are the app's choices that apply on platform, a name such as
@@ -130,6 +133,9 @@ type Options struct {
 	// Choices holds the app's own choices by ID; one that is missing is not
 	// ticked.
 	Choices map[string]bool `json:"choices,omitempty"`
+	// ChoiceFailed hears of a ticked choice whose program failed, so the
+	// window can say so once the install is over.
+	ChoiceFailed func(id string, err error) `json:"-"`
 }
 
 // Removal is the choice on the uninstall page. Without it an uninstall leaves

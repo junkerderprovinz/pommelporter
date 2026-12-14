@@ -74,6 +74,7 @@ export const ca: Dict = {
   'done.kept': 'La teva configuració i les teves dades encara hi són.',
   'done.later': "{name} baixarà {list} pel seu compte la primera vegada que s'iniciï.",
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Això no ha funcionat: {choice}',
   'reason.network': 'No hi ha connexió amb el servidor',
   'reason.server': 'El servidor ha respost amb un error',
   'reason.checksum': 'La baixada no coincideix amb la seva suma de verificació',

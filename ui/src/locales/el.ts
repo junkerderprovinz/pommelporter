@@ -74,6 +74,7 @@ export const el: Dict = {
   'done.kept': 'Οι ρυθμίσεις και τα δεδομένα σας είναι ακόμα εκεί.',
   'done.later': 'Το {name} θα κατεβάσει μόνο του στην πρώτη εκκίνηση: {list}.',
   'done.reason': '{component}: {reason}',
+  'done.choiceFailed': 'Αυτό δεν πέτυχε: {choice}',
   'reason.network': 'Δεν υπάρχει σύνδεση με τον διακομιστή',
   'reason.server': 'Ο διακομιστής απάντησε με σφάλμα',
   'reason.checksum': 'Η λήψη δεν ταιριάζει με το άθροισμα ελέγχου της',
