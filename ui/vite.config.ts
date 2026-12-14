@@ -10,8 +10,9 @@ export default defineConfig({
   // tsconfig.json points that name at the copy, so a port stays a plain copy.
   resolve: { tsconfigPaths: true },
   // Vitest reads every stylesheet as empty, and the tests that hold the look to
-  // GlimStone need index.css and the copied tokens as they are written.
-  test: { css: { include: /\/(index|tokens)\.css/ } },
+  // GlimStone need index.css, the copied tokens and the picture engine as they
+  // are written.
+  test: { css: { include: /\/(index|tokens|glimstone-art)\.css/ } },
   build: {
     outDir: 'dist',
     emptyOutDir: true,

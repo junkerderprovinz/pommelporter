@@ -1,5 +1,6 @@
 @import './glimstone/tokens.css';
 @import './glimstone/tailwind-theme.css';
+@import './art/glimstone-art.css';
 @import './art/art.css';
 
 /* dist/ is committed; without this Tailwind would scan its own last output. */
