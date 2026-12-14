@@ -114,13 +114,28 @@ function showBeside(popover: HTMLElement, anchor: HTMLElement, name: string): ()
 /**
  * Lets a closing surface leave on its own exit animation. A framework takes
  * the element away at once, so the returned cleanup, run as it goes, puts an
- * inert copy back where it stood, marks it `data-leaving` for the stylesheet
- * and drops it when its exit animations end, or at once without any. A portal
- * may take its own box away with the element, so the copy goes into the
- * nearest place above it that is still on the page. The copy waits a
- * microtask, since a development build detaches and reattaches a live element.
+ * inert copy back where it stood, hands it its height and the gap of the box
+ * it stands in as `--glim-leave-height` and `--glim-leave-gap`, marks it
+ * `data-leaving` for the stylesheet and drops it when its exit animations end,
+ * or at once without any. A portal may take its own box away with the
+ * element, so the copy goes into the nearest place above it that is still on
+ * the page. The copy waits a microtask, since a development build detaches and
+ * reattaches a live element.
  */
 export function leaveBehind(el: HTMLElement | null): () => void {
+  return leave(el, false);
+}
+
+/**
+ * leaveBehind for what stands in the flow of a page, such as a notice. It
+ * leaves only from the box it stood in, so one that goes with its card or its
+ * whole page goes at once instead of turning up on the next.
+ */
+export function leaveInPlace(el: HTMLElement | null): () => void {
+  return leave(el, true);
+}
+
+function leave(el: HTMLElement | null, inPlace: boolean): () => void {
   if (!el) return () => {};
   const where = (): { chain: Node[]; next: Node | null } => {
     const chain: Node[] = [];
@@ -138,13 +153,17 @@ export function leaveBehind(el: HTMLElement | null): () => void {
     const copy = el.cloneNode(true) as HTMLElement;
     queueMicrotask(() => {
       if (el.isConnected) return;
-      const host = chain.find((n) => n.isConnected);
+      const host = chain.find((n, i) => n.isConnected && (i === 0 || !inPlace));
       if (!host) return;
       for (const node of [copy, ...copy.querySelectorAll("[id]")]) node.removeAttribute("id");
-      copy.setAttribute("data-leaving", "");
       copy.setAttribute("aria-hidden", "true");
       copy.inert = true;
       host.insertBefore(copy, next && next.parentNode === host ? next : null);
+      // Measured before data-leaving starts the exit, so a fold starts from the height it had.
+      copy.style.setProperty("--glim-leave-height", `${copy.offsetHeight}px`);
+      const gap = host instanceof Element ? parseFloat(getComputedStyle(host).rowGap) : NaN;
+      if (gap > 0) copy.style.setProperty("--glim-leave-gap", `${gap}px`);
+      copy.setAttribute("data-leaving", "");
       const running = copy.getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation && a.animationName.startsWith("glim-leave"));
       const drop = () => copy.remove();
       if (running.length === 0) return drop();
@@ -154,14 +173,14 @@ export function leaveBehind(el: HTMLElement | null): () => void {
   };
 }
 
-/** leaveBehind for a framework that reports an element's removal as a null ref, as Vue's function refs do. */
-export function leavingRef(): (el: unknown) => void {
-  let leave: (() => void) | undefined;
+/** leaveBehind, or leaveInPlace, for a framework that reports an element's removal as a null ref, as Vue's function refs do. */
+export function leavingRef(how: (el: HTMLElement) => () => void = leaveBehind): (el: unknown) => void {
+  let going: (() => void) | undefined;
   return (el) => {
-    if (el instanceof HTMLElement) leave = leaveBehind(el);
+    if (el instanceof HTMLElement) going = how(el);
     else {
-      leave?.();
-      leave = undefined;
+      going?.();
+      going = undefined;
     }
   };
 }
