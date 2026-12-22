@@ -11,7 +11,7 @@ const drag = { '--wails-draggable': 'drag' } as CSSProperties;
 const noDrag = { '--wails-draggable': 'no-drag' } as CSSProperties;
 
 /**
- * The whole window as one card, with the app's logo on its tile at the top.
+ * The whole window as one card, with the app's logo standing free at the top.
  * Where the window has no frame of its own, the card floats in a clear window
  * with room around it for the shadow, carries the window's two buttons, and is
  * what the window is dragged by. Close is held back while the installer works,
@@ -33,7 +33,7 @@ export function WindowCard({
   const content = (
     <>
       <div className="flex shrink-0 justify-center pt-7" style={drag}>
-        <AppTile svg={info.logo} />
+        <Logo svg={info.logo} className="glim-page-enter h-32 max-w-32 object-contain" />
       </div>
       <div className="min-h-0 flex-1">{children}</div>
     </>
@@ -54,24 +54,6 @@ export function WindowCard({
         </div>
         {content}
       </div>
-    </div>
-  );
-}
-
-/**
- * The logo on the app's tile, lit from the left as on its icon, so it stands
- * on the card like on a pedestal. The tile follows the colour mode.
- */
-function AppTile({ svg }: { svg: string }) {
-  return (
-    <div
-      className="relative flex size-36 items-center justify-center rounded-[2rem]"
-      style={{
-        background: 'linear-gradient(90deg, var(--tile-lit) 50%, var(--tile-shade) 50%)',
-        boxShadow: 'var(--elevation), var(--hairline)',
-      }}
-    >
-      <Logo svg={svg} className="h-32 max-w-32 object-contain" />
     </div>
   );
 }
