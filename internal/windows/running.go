@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 	"unsafe"
 
 	"golang.org/x/sys/windows"
@@ -25,6 +26,7 @@ const (
 	// closeWait leaves room for an app that takes up to 15 seconds to stop
 	// a run under way.
 	closeWait = 30_000
+	heldWait  = 5 * time.Second
 )
 
 func findWindow(parent, after uintptr, class, title string) uintptr {
@@ -102,7 +104,21 @@ func stepAside(exe string) error {
 		aside.Close()
 		old = aside.Name()
 	}
-	return os.Rename(exe, old)
+	return renameHeld(exe, old)
+}
+
+// renameHeld is os.Rename that gives a virus scanner or a program that is
+// just ending a few seconds to let go of either file.
+func renameHeld(from, to string) error {
+	deadline := time.Now().Add(heldWait)
+	for {
+		err := os.Rename(from, to)
+		held := errors.Is(err, windows.ERROR_SHARING_VIOLATION) || errors.Is(err, windows.ERROR_ACCESS_DENIED)
+		if !held || time.Now().After(deadline) {
+			return err
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
 }
 
 // process is one entry of a process snapshot.

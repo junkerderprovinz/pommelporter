@@ -389,6 +389,45 @@ func TestStepAsideRenamesARunningProgram(t *testing.T) {
 	}
 }
 
+// holdForAMoment opens name without letting anyone rename or delete it, as a
+// virus scanner does with a program that just ran, and lets go soon after.
+func holdForAMoment(t *testing.T, name string) {
+	t.Helper()
+	p, err := windows.UTF16PtrFromString(name)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h, err := windows.CreateFile(p, windows.GENERIC_READ, windows.FILE_SHARE_READ, nil, windows.OPEN_EXISTING, 0, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	time.AfterFunc(500*time.Millisecond, func() { windows.CloseHandle(h) })
+}
+
+func TestStepAsideWaitsForAProgramHeldForAMoment(t *testing.T) {
+	exe := filepath.Join(t.TempDir(), "Prog.exe")
+	writeFile(t, exe, "old")
+	holdForAMoment(t, exe)
+	if err := stepAside(exe); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(exe); !os.IsNotExist(err) {
+		t.Error("the program is still in place")
+	}
+}
+
+func TestPlaceFileWaitsForAFileHeldForAMoment(t *testing.T) {
+	name := filepath.Join(t.TempDir(), "Prog.exe")
+	writeFile(t, name, "old")
+	holdForAMoment(t, name)
+	if err := placeFile(name, strings.NewReader("new")); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := os.ReadFile(name); string(got) != "new" {
+		t.Errorf("the file holds %q, want the new one", got)
+	}
+}
+
 func TestCloseRunningWithoutALock(t *testing.T) {
 	if closeRunning(t.TempDir(), "") || closeRunning(t.TempDir(), randomName("pommelporter-test-")) {
 		t.Error("closed something that does not run")

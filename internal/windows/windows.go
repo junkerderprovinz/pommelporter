@@ -357,7 +357,7 @@ func placeFile(target string, r io.Reader) error {
 		os.Remove(tmp.Name())
 		return err
 	}
-	if err := os.Rename(tmp.Name(), target); err != nil {
+	if err := renameHeld(tmp.Name(), target); err != nil {
 		os.Remove(tmp.Name())
 		return err
 	}
