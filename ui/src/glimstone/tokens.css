@@ -87,6 +87,11 @@
   --nav-row-h: 2.75rem;
   --seg-pinned-h: 2.25rem;
 
+  /* The height of a selector's well, the segmented strip apps put above a list,
+     so every strip stands as tall as the next. A control row has no reason to
+     move with the badge heights. */
+  --badge-md: 2.35rem;
+
   /* The type scale, a fixed table of six sizes, one per role. --text-meta
      serves a card's notch badge, .glim-eyebrow's label, the info bubble, a
      muted meta line and a count; the treatment carries the distinction. A
@@ -261,14 +266,16 @@
 
   /* Stacking, lowest first. Raised and its top sit over neighbours inside the
      same box; docked sticks to an edge of a card or the page; chrome is the
-     desktop title bar; window, menu, toast and bubble open over everything
-     below them in that order. The bubble is the highest a browser allows, so no
-     app's own layer can cover a tip. */
+     desktop title bar; marks holds the dots of what is new, over a window and
+     under its menus; window, menu, toast and bubble open over everything below
+     them in that order. The bubble is the highest a browser allows, so no app's
+     own layer can cover a tip. */
   --z-raised: 1;
   --z-raised-top: 2;
   --z-docked: 10;
   --z-chrome: 45;
   --z-window: 50;
+  --z-marks: 55;
   --z-menu: 60;
   --z-toast: 70;
   --z-bubble: 2147483647;
@@ -945,7 +952,7 @@
     text-transform: none;
     font-weight: 400;
     text-align: start;
-    white-space: normal;
+    white-space: pre-line;
   }
   .glim-bubble::before {
     content: '';
@@ -1868,7 +1875,8 @@
   }
   /* A live status dot, the accent dot of a running row, stays fully opaque and
      sends a ring of the accent outward, which reads as "running" without the
-     dot itself dimming. */
+     dot itself dimming. A live badge does the same, since its words would fall
+     under the contrast a label needs halfway through a dim. */
   @keyframes glim-live-ring {
     0%       { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 55%, transparent); }
     70%, to  { box-shadow: 0 0 0 var(--motion-live-reach, 0px) transparent; }
@@ -1898,7 +1906,7 @@
         glim-fade-in var(--motion-toast-dur) ease-out backwards;
     }
     .glim-live { animation: glim-pulse var(--motion-pulse-dur) ease-in-out infinite; }
-    .glim-status-dot.glim-live {
+    :is(.glim-status-dot, .glim-badge).glim-live {
       opacity: 1;
       animation: glim-live-ring var(--motion-pulse-dur) ease-out infinite;
     }
@@ -2383,21 +2391,32 @@
   }
   /* A picture's colours are the theme's: the accent and its shade, the stone
      for bodies, the ground for an opening, the muted text for small details,
-     the text colour for its brightest marks, and the settled green. The accent
-     and green shades are their colour mixed toward black. The stone shade sinks
+     the text colour for its brightest marks, and the settled green. On the
+     light ramp the accent stands pure and its shade sinks toward its ink,
+     since black turns a yellow olive. The ink is deepened first, because a
+     dark accent is its own ink there and would get no shade. On the dark
+     ramps the accent leans toward its lifted ink and the shade mixes toward
+     black, as the green shade does. The light ramp's stone and ground lie so
+     near a card that a body and its opening would fade into it, so there both
+     take in some of the text. The stone shade sinks
      toward the ground, since black on the light ramp turns a stripe into a heavy
-     band, and the brightest marks take the text colour, since the surface
-     vanishes into the stone on the dark ramp. */
+     band. On the dark ramp it keeps more of the stone, or it lands on a
+     window's surface and half the picture vanishes there. On OLED the black
+     ground already pulls it well under the window. The brightest marks take the
+     text colour, since the surface vanishes into the stone on the dark ramp. */
   .glim-art {
-    --art-accent: color-mix(in oklab, var(--accent), var(--accent-ink));
-    --art-accent-shade: color-mix(in oklab, var(--art-accent) 76%, black);
-    --art-stone: var(--stone-surface3);
-    --art-stone-shade: color-mix(in oklab, var(--art-stone) 55%, var(--art-deep));
-    --art-deep: var(--stone-ground);
+    --art-accent: light-dark(var(--accent), color-mix(in oklab, var(--accent), var(--accent-ink)));
+    --art-accent-shade: light-dark(color-mix(in oklab, var(--accent), oklab(from var(--accent-ink) calc(l * 0.8) a b)), color-mix(in oklab, var(--art-accent) 76%, black));
+    --art-stone: light-dark(color-mix(in oklab, var(--stone-surface3) 72%, var(--stone-text)), var(--stone-surface3));
+    --art-stone-shade: light-dark(color-mix(in oklab, var(--art-stone) 55%, var(--art-deep)), color-mix(in oklab, var(--art-stone) 75%, var(--art-deep)));
+    --art-deep: light-dark(color-mix(in oklab, var(--stone-ground) 88%, var(--stone-text)), var(--stone-ground));
     --art-detail: var(--stone-text-muted);
     --art-cut: var(--stone-text);
     --art-ok: var(--status-ok-solid);
     --art-ok-shade: color-mix(in oklab, var(--status-ok-solid) 78%, black);
+  }
+  [data-oled] .glim-art {
+    --art-stone-shade: color-mix(in oklab, var(--art-stone) 55%, var(--art-deep));
   }
   .glim-art-fill-accent { fill: var(--art-accent); }
   .glim-art-stroke-accent { stroke: var(--art-accent); }
@@ -3068,7 +3087,8 @@
     box-sizing: border-box;
     transition: opacity var(--motion-control-dur) var(--motion-ease), background-color var(--motion-control-dur) var(--motion-ease), scale var(--motion-control-dur) var(--motion-spring);
   }
-  .glim-btn:active:not(:disabled) {
+  .glim-press { transition: scale var(--motion-control-dur) var(--motion-spring); }
+  :is(.glim-btn, .glim-press):active:not(:disabled) {
     scale: var(--motion-press-scale, 1);
   }
 
@@ -3295,6 +3315,9 @@
     outline: 2px solid var(--tile);
     outline-offset: 2px;
   }
+  /* A window holds dozens of tiles close together, and a sheen on each one the
+     pointer passes would flicker across them. The brand's colour says enough. */
+  .glim-provider-pick .glim-readme-btn-sheen { display: none; }
 
   /* The picker window (PickerWindow): 48rem wide, the search at its top end
      from the moment it opens, and only the tiles scrolling under it, so the
@@ -3352,6 +3375,211 @@
   @media (max-width: 600px) {
     .glim-input.glim-pick-search { width: 100%; }
     .glim-pick-window .glim-provider-pick { gap: var(--space-4); }
+  }
+
+  /* A picker's tiles stand half again as tall as a README button, with the
+     mark in a larger box and the name grown to match, so a brand reads at a
+     glance. */
+  .glim-pick-window .glim-provider-pick .glim-readme-btn { height: 4.375rem; }
+  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark:not(.glim-readme-btn-mark--wordmark) {
+    width: 3rem;
+    height: 2.5rem;
+    inset-inline-start: 1rem;
+  }
+  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark:not(.glim-readme-btn-mark--wordmark) ~ .glim-readme-btn-text { inset-inline-start: 4.75rem; }
+  .glim-pick-window .glim-provider-pick .glim-readme-btn-name { font-size: var(--text-title); }
+  /* Where the screen has room, the window widens to four tiles a row. */
+  @media (min-width: 68rem) {
+    .glim-window.glim-pick-window { max-width: 64rem; }
+    .glim-pick-window .glim-provider-pick {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+  /* The first group's eyebrow would only repeat the notch, unless it carries
+     a badge or an (i) the notch does not. */
+  .glim-pick-scroll > .glim-pick-section:first-child > .glim-pick-eyebrow:not(:has([data-glim="Badge"], .glim-info-icon)) { display: none; }
+  /* 24px on every side of the tiles: under the notch's badge, at the sides,
+     above the buttons and under them. */
+  .glim-window.glim-pick-window { padding-bottom: var(--space-4); }
+  .glim-pick-window > .glim-window-body { padding-top: calc(var(--space-11) + var(--space-5)); }
+  .glim-pick-window:not(.glim-pick-window--form) > .glim-window-body { padding-bottom: var(--space-4); }
+
+  /* The folder window (FolderWindow): the Selected band on top, whose folders
+     open with a click, the places as tiles, the search and the open folder's
+     list, New folder its last row. The switch for hidden folders stands at the
+     start of the foot. It keeps a card's frame rather than a window's: the
+     card's quieter notch, 20px of room at the sides and the bottom, and the
+     body starting where a card's first line does, under the notch and one gap. */
+  .glim-window.glim-folder-window { max-width: 42rem; }
+  .glim-folder-window .glim-window-title .glim-badge--heading {
+    --badge-h: 22px;
+    --badge-px: 0.75rem;
+    font-size: var(--text-meta);
+  }
+  .glim-folder-window > .glim-window-body {
+    gap: var(--space-11);
+    padding: calc(var(--space-9) + var(--space-8)) var(--space-9) var(--space-8);
+  }
+  .glim-folder-window > .glim-modal-foot {
+    gap: var(--space-4);
+    padding-bottom: var(--space-9);
+  }
+  .glim-folder-band {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-5) var(--space-7);
+    border-radius: var(--radius-nested);
+    background-color: color-mix(in oklab, var(--accent) 12%, var(--stone-surface2));
+  }
+  .glim-folder-band-label {
+    flex: none;
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-folder-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    min-width: 0;
+    font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: var(--text-body);
+  }
+  .glim-folder-path > span { white-space: pre; }
+  .glim-folder-sep { color: var(--stone-text-sub); }
+  .glim-folder-crumb {
+    color: var(--accent-ink);
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .glim-folder-crumb:hover { text-decoration-style: solid; }
+  .glim-folder-crumb--here,
+  .glim-folder-top {
+    font-weight: var(--font-weight-strong);
+    color: var(--stone-text);
+  }
+  .glim-folder-top {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-body);
+  }
+  .glim-folder-mark {
+    display: inline-grid;
+    flex: none;
+    color: var(--accent);
+  }
+  .glim-folder-error {
+    margin: 0;
+    font-size: var(--text-subline);
+    color: var(--status-fail-text);
+  }
+  /* A place that did not answer, named on the fail wash beside the way to ask
+     it again. The words take the room, and the button wraps under them. */
+  .glim-folder-silent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-card);
+    background-color: var(--status-fail-bg);
+  }
+  .glim-folder-silent > p {
+    flex: 1 1 16rem;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.625;
+    color: var(--stone-text);
+  }
+  /* A line of body text with 9px above and below it, taller than a form
+     field, since it heads the list rather than sitting in a form. */
+  .glim-input.glim-folder-search {
+    height: calc(var(--text-body) * 1.5 + 1.125rem);
+    border-radius: var(--radius-nested);
+    padding-inline: var(--space-6) var(--space-1);
+    gap: var(--space-5);
+  }
+  .glim-folder-search .glim-glyph-field-input { font-size: var(--text-body); }
+  .glim-folder-search .glim-glyph-field-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+  .glim-folder-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 20rem;
+    margin: 0;
+    padding: var(--space-3);
+    overflow-y: auto;
+    list-style: none;
+  }
+  .glim-folder-row,
+  .glim-folder-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    width: 100%;
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-control);
+  }
+  .glim-folder-row {
+    text-align: start;
+    font-size: var(--text-body);
+    color: var(--stone-text);
+    cursor: pointer;
+    transition: background-color var(--motion-control-dur) var(--motion-ease), color var(--motion-control-dur) var(--motion-ease);
+  }
+  .glim-folder-row--up,
+  .glim-folder-row--new { color: var(--stone-text-sub); }
+  .glim-folder-row--up { font-size: var(--text-meta); }
+  .glim-folder-row:is(:hover, :focus-visible) {
+    background-color: color-mix(in oklab, var(--accent) 12%, transparent);
+    color: var(--stone-text);
+  }
+  .glim-folder-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--font-weight-medium);
+  }
+  .glim-folder-chevron {
+    display: inline-grid;
+    flex: none;
+    color: var(--stone-text-sub);
+  }
+  :is(.glim-folder-chevron, .glim-folder-row--up):dir(rtl) svg { scale: -1 1; }
+  .glim-folder-note {
+    font-size: var(--text-subline);
+    color: var(--stone-text-muted);
+  }
+  .glim-folder-naming {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3);
+  }
+  .glim-folder-naming > .glim-input {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  /* The switch leads, as in a settings row read from the start, and its words
+     stay quiet beside the buttons. */
+  .glim-folder-window .glim-window-start .glim-toggle {
+    flex-direction: row-reverse;
+    gap: var(--space-5);
+  }
+  .glim-folder-window .glim-window-start .glim-toggle-label {
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
   }
 
   .glim-readme-btn-unit {
@@ -4955,23 +5183,156 @@
   .glim-notify-said--fail,
   .glim-notify-problem { color: var(--status-fail-text); }
 
-  /* The automatic backups card (AutoBackupCard). The latest backup stands
-     before the switch. The password field is as wide as a password needs and
-     shares its line with Save or Replace and with Remove, which wrap under it
-     only where the three do not fit. An error goes under all three. */
-  .glim-backup-latest {
-    display: inline-flex;
+  /* The automatic backups card (AutoBackupCard): a status band with the
+     switch, the last and next run and a bar of the copies kept, the schedule
+     in three tiles, the folder, and a tinted band that says what locks the
+     copies. The app's own buttons stand alone at the card's end. The bands
+     and tiles are wells on the card, the one raised surface. */
+  .glim-backup-status,
+  .glim-backup-tile,
+  .glim-backup-guard {
+    border-radius: var(--radius-nested);
+    background-color: var(--stone-surface2);
+    padding: var(--space-8);
+  }
+  .glim-backup-status,
+  .glim-backup-guard {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-8) var(--space-10);
+  }
+  .glim-backup-status-text {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .glim-backup-state {
+    margin: 0;
+    font-size: var(--text-status);
+    font-weight: 600;
+    color: var(--stone-text);
+  }
+  .glim-backup-line,
+  .glim-backup-kept {
+    margin: 0;
     font-size: var(--text-subline);
     color: var(--stone-text-sub);
   }
-  .glim-backup-password {
+  .glim-backup-line { margin-top: var(--space-3); }
+  .glim-backup-bar {
     display: flex;
-    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-4);
+    margin-inline-start: auto;
+  }
+  /* A pill per copy kept: filled for those there, dashed for the next one
+     while the switch is on. Thirty at most, so the bar keeps to one line on a
+     wide card and wraps on a phone. */
+  .glim-backup-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  .glim-backup-slot {
+    width: 10px;
+    height: 22px;
+    border-radius: 3px;
+    background-color: color-mix(in oklab, var(--stone-text) 14%, transparent);
+  }
+  .glim-backup-slot[data-slot="kept"] { background-color: var(--accent); }
+  .glim-backup-slot[data-slot="next"] {
+    background-color: transparent;
+    outline: 2px dashed var(--accent);
+    outline-offset: -2px;
+  }
+  /* Three tiles of one width on a card, one under the other where a phone
+     has no room. A tile is one line, its name at the start and its field at
+     the end, and breaks in two only where a translation runs long. */
+  .glim-backup-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+  }
+  .glim-backup-tiles > .glim-backup-tile {
+    display: flex;
+    flex: 1 1 12rem;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-6) var(--space-8);
+  }
+  .glim-backup-tile > :last-child { flex: none; }
+  .glim-backup-tile-label,
+  .glim-backup-folder-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--stone-text);
+  }
+  .glim-backup-tile-label { font-size: var(--text-subline); }
+  .glim-backup-folder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-10);
+  }
+  .glim-backup-folder-label {
+    min-width: 7rem;
+    font-size: var(--text-body);
+  }
+  .glim-backup-folder-field {
+    display: flex;
+    flex: 1 1 14rem;
+    flex-direction: column;
+    min-width: 0;
+  }
+  /* The path takes the row's width, the way the tiles above it do. */
+  .glim-backup-folder-field > .glim-path {
+    flex: none;
+    max-width: none;
+  }
+  /* The protection band takes the accent as a tint, and the warning hue for
+     an app that leaves the copies unlocked. */
+  .glim-backup-guard { background-color: color-mix(in oklab, var(--accent) 12%, var(--stone-surface2)); }
+  .glim-backup-guard--warn { background-color: color-mix(in oklab, var(--status-warn-solid) 12%, var(--stone-surface2)); }
+  .glim-backup-lock {
+    flex: none;
+    color: var(--accent);
+  }
+  .glim-backup-guard--warn .glim-backup-lock { color: var(--status-warn-solid); }
+  .glim-backup-guard-text {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .glim-backup-guard-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--stone-text);
+  }
+  .glim-backup-guard-line {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-backup-carry {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    font-size: var(--text-subline);
+    color: var(--stone-text);
+  }
+  /* The field and Set password: as wide as a password needs, on a line of
+     their own where the band has no room beside the text, with an error
+     under both. */
+  .glim-backup-password {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-4) var(--space-6);
     min-width: 0;
   }
@@ -4983,6 +5344,12 @@
   .glim-backup-password > .glim-field-error {
     order: 1;
     flex-basis: 100%;
+  }
+  .glim-backup-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-6);
   }
   /* The app's check of a picked file, a line each, read before the import goes ahead. */
   .glim-backup-report {
@@ -4997,6 +5364,115 @@
     margin: 0;
     font-size: var(--text-subline);
     color: var(--status-fail-text);
+  }
+  /* The two versions of a file in conflict (ConflictSides): side by side from
+     a tablet's width on, each with its values and its own Keep, the newer one
+     lit with the accent's soft tint. A value that differs from the other side
+     wears a mark of the accent, so the eye finds the difference first. Under
+     the two stands what a Keep sends to the trash, and under that Keep both,
+     which sends nothing there. */
+  .glim-conflict {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+  .glim-conflict-sides {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 40rem) {
+    .glim-conflict-sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .glim-conflict-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    min-width: 0;
+    padding: var(--space-8);
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+  }
+  .glim-conflict-side--newer { background-color: var(--accent-soft); }
+  .glim-conflict-holds {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .glim-conflict-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .glim-conflict-place-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .glim-conflict-place {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--stone-text);
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .glim-conflict-values {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-1) var(--space-6);
+    margin: 0;
+    font-size: var(--text-subline);
+  }
+  .glim-conflict-values dt { color: var(--stone-text-sub); }
+  .glim-conflict-values dd {
+    margin: 0;
+    color: var(--stone-text);
+  }
+  .glim-conflict-name {
+    font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .glim-conflict-unknown { color: var(--stone-text-sub); }
+  .glim-conflict-differs {
+    padding-inline: var(--space-3);
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+    color: var(--stone-text);
+    font-weight: 600;
+  }
+  /* A disabled Keep sits in its bubble's wrapper, which takes the width too. */
+  .glim-conflict-keep,
+  .glim-conflict-side > .glim-tip-wrap { width: 100%; }
+  .glim-conflict-both {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .glim-conflict-trash {
+    font-size: var(--text-subline);
+    color: var(--stone-text-muted);
+    text-align: center;
+  }
+  /* A phone's half is narrow, and a long translation of Keep wraps rather
+     than lose its end to an ellipsis. */
+  :is(.glim-conflict-keep, .glim-conflict-both .glim-btn) {
+    --btn-pad-x: var(--space-5);
+    height: auto;
+    min-height: var(--btn-h);
+    min-width: 0;
+    max-width: 100%;
+    padding-block: var(--space-3);
+  }
+  :is(.glim-conflict-keep, .glim-conflict-both .glim-btn) .glim-btn-label {
+    white-space: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    text-align: start;
   }
   /* The settings backup card (BackupCard): Export and Import share one line
      at the card's end and wrap on a narrow one. */
@@ -5024,10 +5500,11 @@
   }
   .glim-notify-header > .glim-btn { flex: none; }
 
-  /* The relay card (RelayCard): the route picture with the state on it and
-     the sentence under it, and beside it the three ways, what the chosen one
-     is, today's traffic and the card's two buttons. Everything else waits in
-     its window. */
+  /* The relay card (RelayCard): at the card's top right the ways the members
+     take and the state, where a connection row has its badges, the route
+     picture with the sentence under it, and beside it the three ways, what
+     the chosen one is, today's traffic and the card's two buttons.
+     Everything else waits in its window. */
   .glim-relay-body {
     container: glim-relay / inline-size;
     min-width: 0;
@@ -5043,9 +5520,21 @@
   .glim-relay-layout,
   .glim-relay-side { gap: var(--space-8); }
   .glim-relay-control { gap: var(--space-2); }
-  .glim-relay-control > label {
+  /* A grid row can be sized while a line under a field still wraps, and the
+     field would then give up the height the line takes. */
+  .glim-relay-control > * { flex: none; }
+  /* The error line's basis asks for a row's full width, which in this column
+     would be its full height. */
+  .glim-relay-control > .glim-field-error { flex-basis: auto; }
+  .glim-relay-control > label,
+  .glim-relay-label {
     font-size: var(--text-subline);
     color: var(--stone-text-sub);
+  }
+  .glim-relay-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
   }
   /* In a wide card the picture keeps the left half and the choice sits beside
      it, so the card does not stretch into one long strip. */
@@ -5061,11 +5550,17 @@
     .glim-relay-side { justify-content: center; }
     .glim-relay-foot { margin-top: auto; }
   }
-  .glim-relay-state {
-    position: absolute;
-    top: var(--space-6);
-    inset-inline-end: var(--space-6);
+  /* The badges open the picture's panel at its top right, inside its padding,
+     so they name the state of what the picture shows. */
+  .glim-relay-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
   }
+  .glim-relay-via,
+  .glim-relay-state { display: flex; }
   .glim-relay-said {
     margin: var(--space-4) 0 0;
     text-align: center;
@@ -5131,14 +5626,6 @@
     color: var(--stone-text-sub);
   }
   .glim-relay-count .glim-meter-track--small { width: 5rem; }
-  .glim-relay-warning {
-    margin: 0;
-    padding: var(--space-4) var(--space-6);
-    border-radius: var(--radius-control);
-    background-color: var(--status-warn-bg-soft);
-    font-size: var(--text-body);
-    color: var(--stone-text);
-  }
   .glim-relay-foot {
     display: flex;
     flex-wrap: wrap;
@@ -5146,11 +5633,12 @@
     gap: var(--space-4);
   }
 
-  /* The relay card's window: as wide as its two columns of boxes want and as
-     tall as the screen, so its body scrolls only where the content still does
-     not fit. */
+  /* The relay card's window: as wide as its two groups want and as tall as the
+     screen, so its body scrolls only where the content still does not fit.
+     Everything stays in view at once: the way across the top, then Info beside
+     Setup, and on a phone Info comes first. */
   .glim-modal-card.glim-relay-window {
-    width: min(52rem, calc(100vw - 2rem));
+    width: min(64rem, calc(100vw - 2rem));
     max-width: none;
     max-height: min(calc(100dvh - 2rem), 100%);
   }
@@ -5159,11 +5647,30 @@
     font-size: var(--text-body);
     line-height: 1.5;
   }
+  .glim-relay-window .glim-relay-way { margin-bottom: var(--space-10); }
+  .glim-relay-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    align-items: start;
+    gap: var(--space-10);
+  }
+  .glim-relay-group,
   .glim-relay-routes,
-  .glim-relay-box {
+  .glim-relay-box,
+  .glim-relay-e2e {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+  }
+  .glim-relay-group { gap: var(--space-8); }
+  .glim-relay-group-head {
+    margin: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--stone-border);
+    color: var(--stone-text-sub);
+    font-size: var(--text-section);
+    font-weight: 600;
+    letter-spacing: var(--tracking-section);
   }
   .glim-relay-window .glim-relay-routes > p { font-size: var(--text-title); }
   .glim-relay-box {
@@ -5171,7 +5678,6 @@
     border-radius: var(--radius-card);
     background-color: var(--stone-surface2);
   }
-  .glim-relay-box--e2e { background-color: color-mix(in oklab, var(--status-ok-solid) 10%, var(--stone-surface2)); }
   .glim-relay-box-head {
     display: flex;
     align-items: center;
@@ -5183,8 +5689,13 @@
   }
   .glim-relay-pair {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-8);
+  }
+  .glim-relay-seen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
   .glim-relay-steps,
   .glim-relay-list {
@@ -5237,9 +5748,8 @@
 
   /* The route picture on its panel, the one BombVault, KnightLoader and
      ArrowLoop share: who runs the relay, and that only sealed letters pass
-     it. The state badge sits in the panel's corner. Without motion
-     every letter rests at its place in the picture. Text is sized in the
-     picture's own units by relayRouteSvg. */
+     it. Without motion every letter rests at its place in the picture.
+     Text is sized in the picture's own units by relayRouteSvg. */
   .glim-relay-pic {
     --pic: color-mix(in oklab, var(--accent), var(--accent-ink));
     position: relative;
@@ -5952,21 +6462,6 @@
   @media (hover: hover) {
     a.glim-version-number:hover { color: var(--accent-ink); }
   }
-  .glim-version-license {
-    flex-shrink: 0;
-    font-size: var(--text-meta);
-    line-height: 1.25rem;
-    color: var(--stone-text-sub);
-    text-decoration: none;
-  }
-  a.glim-version-license:focus-visible { color: var(--accent-ink); }
-  a.glim-version-license {
-    padding-block: 2px;
-    margin-block: -2px;
-  }
-  @media (hover: hover) {
-    a.glim-version-license:hover { color: var(--accent-ink); }
-  }
   .glim-version-actions {
     display: flex;
     flex-wrap: wrap;
@@ -6048,6 +6543,69 @@
   .glim-version-dot[data-unseen] {
     background: var(--status-ok-solid);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-ok-solid) 25%, transparent);
+  }
+
+  /* What an update changed ("First start and what's new"): a dot on each
+     changed element and on every link that leads to one. The dots stand in one
+     layer, placed from where the marked elements are, so marking a change costs
+     a component no layout. The ring in the page's ground keeps the green
+     legible on any surface. */
+  .glim-new-layer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-marks);
+    pointer-events: none;
+  }
+  .glim-new-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--status-ok-solid);
+    box-shadow:
+      0 0 0 2px var(--stone-ground),
+      0 0 10px 3px color-mix(in srgb, var(--status-ok-solid) 80%, transparent);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .glim-new-dot:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  @media (pointer: coarse) {
+    .glim-new-dot::before {
+      content: '';
+      position: absolute;
+      inset: -14px;
+    }
+  }
+  /* The same dot in the list of changes, where it marks a line and is nothing
+     to press. */
+  .glim-new-dot-still {
+    position: static;
+    flex: none;
+    margin: 0;
+    pointer-events: none;
+  }
+  .glim-new-dot-seen {
+    background-color: var(--stone-text-muted);
+    box-shadow: none;
+  }
+  @keyframes glim-new-glow {
+    50% {
+      box-shadow:
+        0 0 0 2px var(--stone-ground),
+        0 0 18px 7px color-mix(in srgb, var(--status-ok-solid) 50%, transparent);
+    }
+  }
+  /* The glow never ends, so storm is not exempt from reduced motion here. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .glim-new-dot:not(.glim-new-dot-still) {
+      animation: glim-new-glow var(--motion-pulse-dur) ease-in-out infinite;
+    }
   }
 
   /* A brand mark's SVG stands in its parent's box as if it were the parent's
@@ -6667,6 +7225,69 @@
   .glim-num-wrap:has(> .glim-num-field) { overflow: hidden; }
   .glim-num-wrap:has(> .glim-num-field:disabled) { opacity: 0.5; }
 
+  /* A unit inside the number field (NumberField's unit, RateField): in the
+     quieter ink against the steppers, so the amount reads first and the field
+     says what it counts. Such a field is wider, and in a group every number
+     field takes that width, so the fields of a card line up. An empty field
+     shows its placeholder, such as No limit, in the unit's place. */
+  .glim-num-wrap:has(> .glim-num-unit) {
+    --num-unit-end: var(--space-12);
+    --num-unit-room: 2.75rem;
+  }
+  /* Arabic writes the kilobyte out, and its kB/s needs nearly 4rem. */
+  .glim-num-wrap:has(> .glim-num-unit):lang(ar) { --num-unit-room: 4rem; }
+  .glim-num-unit {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--num-unit-end);
+    translate: 0 -50%;
+    color: var(--stone-text-sub);
+    font-size: var(--text-body);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
+  .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 9rem; }
+  .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field:not(:placeholder-shown) { padding-inline-end: calc(var(--num-unit-end) + var(--num-unit-room)); }
+  .glim-num-wrap > .glim-num-field:placeholder-shown + .glim-num-unit { display: none; }
+  /* Under a coarse pointer the two arrows stand side by side, each 2rem wide. */
+  @media (pointer: coarse) {
+    .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: calc(4rem + var(--space-4)); }
+    .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
+    .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 11.5rem; }
+  }
+
+  /* The rate field (RateField) is such a field with KB/s or MB/s inside. A
+     timetable stands as the app wrote it, in the mono face, beside the button
+     that sets one limit. */
+  .glim-rate {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+  .glim-rate--timetable {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-4) var(--space-6);
+  }
+  .glim-rate-timetable {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+  .glim-rate-timetable-said {
+    color: var(--stone-text-sub);
+    font-size: var(--text-subline);
+  }
+  .glim-rate-timetable code {
+    color: var(--stone-text);
+    font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: var(--text-body);
+    overflow-wrap: anywhere;
+  }
+
   /* An empty list or panel ("Empty states"): a glyph above a title, an
      optional hint and an optional action, quiet enough that a page of empty
      cards does not read as a page of messages. */
@@ -6724,15 +7345,18 @@
      its corner. From a tablet's width the empty state takes the card's whole
      height, so its glyph and title sit in the middle, any buttons under
      them, and every empty card stays as tall as the next. Narrower, a long
-     title would run into the buttons, so the two stack. Card and body share
-     one grid cell, which keeps the card at the empty state's height. */
+     title would run into the buttons, so the two stack, and the buttons
+     stand in the middle under the glyph and title. Card and body share one
+     grid cell, which keeps the card at the empty state's height. */
   .glim-empty-foot {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--space-4);
   }
+  .glim-empty:not(.glim-card) + .glim-empty-foot { justify-content: center; }
   @media (min-width: 40rem) {
+    .glim-empty:not(.glim-card) + .glim-empty-foot { justify-content: flex-end; }
     :is(.glim-panel, .glim-panel > *):has(> .glim-empty:not(.glim-card):first-child + .glim-empty-foot:last-child),
     .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card):last-child),
     .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card) + .glim-empty-foot:last-child),
@@ -6835,6 +7459,19 @@
     color: var(--stone-text-sub);
   }
   .glim-choice:disabled .glim-choice-sub { color: inherit; }
+  /* Several ways to add one thing, such as a storage target, stand as stacked
+     tiles side by side: the picture over the words, as many to a line as fit. */
+  .glim-choice--stacked {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-8);
+  }
+  .glim-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-6);
+  }
 
   /* The state of things at the top of an overview (StatusSummary, rule 33):
      one sentence beside its mark on the page, and under it, in one card, only
@@ -6907,12 +7544,452 @@
   }
   .glim-status-summary-count[data-tone="warn"] { background-color: var(--status-warn-bg-strong); color: var(--status-warn-text); }
   .glim-status-summary-count[data-tone="fail"] { background-color: var(--status-fail-bg); color: var(--status-fail-text); }
+  .glim-status-summary-count[data-tone="info"] { background-color: var(--status-info-bg); color: var(--status-info-text); }
   .glim-status-summary-label {
     flex: 1 1 auto;
     min-width: 0;
   }
   @media (forced-colors: active) {
     :is(.glim-status-summary-mark, .glim-status-summary-count) { border: 1px solid CanvasText; }
+  }
+
+  /* The tiles look (StatusSummary with tiles): one card, the sentence on the
+     left and on the right a large tile for each count that wants something,
+     leading to where it is taken care of. Below a wide window the tiles stand
+     under the sentence across the card's width. The tiles already count, so the head
+     carries no ring or meter of its own beside the mark. */
+  .glim-status-summary--tiles {
+    padding: var(--space-9);
+  }
+  @media (min-width: 40rem) {
+    .glim-status-summary--tiles { padding: var(--space-10); }
+  }
+  .glim-status-summary-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+  }
+  .glim-status-summary-body > .glim-status-summary-line {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .glim-status-summary-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 64rem) {
+    .glim-status-summary-body {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-12);
+    }
+    .glim-status-summary-tiles { display: flex; flex: none; }
+    .glim-status-summary-tiles .glim-status-tile { width: 10.5rem; }
+  }
+  .glim-status-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: var(--space-7) var(--space-8);
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: var(--status-neutral-bg);
+    color: var(--stone-text);
+    font: inherit;
+    text-align: start;
+  }
+  button.glim-status-tile {
+    cursor: pointer;
+    transition: background-color var(--motion-control-dur) var(--motion-ease);
+  }
+  .glim-status-tile-figure {
+    font-size: var(--text-status);
+    font-weight: var(--font-weight-strong);
+    line-height: 1.25;
+  }
+  .glim-status-tile-label {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--stone-text);
+  }
+  .glim-status-tile-action {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-size: var(--text-subline);
+    font-weight: 500;
+  }
+  .glim-status-tile-action > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  .glim-status-tile-action:dir(rtl) > svg { scale: -1 1; }
+  .glim-status-tile-note {
+    margin-top: var(--space-3);
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-status-tile[data-tone="fail"] { background-color: var(--status-fail-bg); }
+  .glim-status-tile[data-tone="warn"] { background-color: var(--status-warn-bg); }
+  .glim-status-tile[data-tone="info"] { background-color: var(--status-info-bg); }
+  .glim-status-tile[data-tone="ok"] { background-color: var(--status-ok-bg); }
+  .glim-status-tile[data-tone="fail"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-fail-text); }
+  .glim-status-tile[data-tone="warn"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-warn-text); }
+  .glim-status-tile[data-tone="info"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-info-text); }
+  .glim-status-tile[data-tone="ok"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-ok-text); }
+  button.glim-status-tile[data-tone="fail"]:not(:disabled):hover { background-color: var(--status-fail-wash-hover); }
+  button.glim-status-tile[data-tone="warn"]:not(:disabled):hover { background-color: var(--status-warn-wash-hover); }
+  button.glim-status-tile[data-tone="info"]:not(:disabled):hover { background-color: color-mix(in srgb, var(--status-info-solid) 22%, transparent); }
+  button.glim-status-tile[data-tone="ok"]:not(:disabled):hover { background-color: var(--status-ok-wash-hover); }
+  button.glim-status-tile[data-tone="neutral"]:not(:disabled):hover { background-color: var(--hover); }
+  @media (forced-colors: active) {
+    .glim-status-tile { border: 1px solid CanvasText; }
+  }
+
+  /* Runs ("Runs" in the design language). The strip holds the last ten, a pill
+     each, oldest on the left in every language, and an item that has run less
+     often shows faint grey pills in front. It stands just before More in a
+     list row, and a phone leaves it out for the name's room. The pills keep
+     their colours under forced colours, since the colour is what they say. */
+  .glim-run-strip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    direction: ltr;
+  }
+  .glim-run-pill {
+    flex: none;
+    width: 0.375rem;
+    height: 1.125rem;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--stone-text-muted) 16%, transparent);
+    forced-color-adjust: none;
+  }
+  .glim-run-pill[data-mark="ok"] { background-color: var(--status-ok-solid); }
+  .glim-run-pill[data-mark="fail"] { background-color: var(--status-fail-solid); }
+  .glim-run-pill[data-mark="warn"] { background-color: var(--status-warn-solid); }
+  .glim-run-pill[data-mark="stopped"] { background-color: var(--status-neutral-solid); }
+  .glim-list-row-runs {
+    display: flex;
+    margin-inline-end: var(--space-7);
+  }
+  @media (max-width: 39.99rem) {
+    .glim-list-row-runs { display: none; }
+  }
+  .glim-run-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-9);
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+  }
+  .glim-run-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .glim-run-legend-item > .glim-run-pill { height: 0.75rem; }
+  .glim-run-legend-order { margin-inline-start: auto; }
+
+  /* The band over a window of runs: a column a day, scaled against the busiest
+     one, the failures on top in red and the rest in the accent, so under
+     rainbow the card's own hue. Today stands in a frame of the accent. */
+  .glim-runs-band {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-9);
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+  }
+  .glim-runs-band-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-10);
+  }
+  .glim-runs-band-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .glim-runs-band-title {
+    color: var(--stone-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  .glim-runs-band-sub {
+    color: var(--stone-text-sub);
+    font-size: var(--text-subline);
+  }
+  .glim-runs-band-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+  }
+  .glim-runs-band-legend > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .glim-runs-band-legend > li::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px;
+    background-color: var(--accent);
+    forced-color-adjust: none;
+  }
+  .glim-runs-band-legend > li[data-key="failed"]::before { background-color: var(--status-fail-solid); }
+  .glim-runs-band-legend > li[data-key="today"]::before {
+    box-sizing: border-box;
+    border: 1px solid var(--accent);
+    background-color: var(--accent-soft);
+  }
+  .glim-runs-band-plot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .glim-runs-band-chart,
+  .glim-runs-band-dates {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .glim-runs-band-chart { align-items: flex-end; }
+  .glim-runs-band-day {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    min-width: 4px;
+    height: 100%;
+  }
+  .glim-runs-band-day[data-today] {
+    box-sizing: border-box;
+    padding: 3px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background-color: var(--accent-soft);
+  }
+  .glim-runs-band-bars {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 3px;
+    width: 100%;
+  }
+  .glim-runs-band-failed {
+    border-radius: 9999px;
+    background-color: var(--status-fail-solid);
+    forced-color-adjust: none;
+  }
+  .glim-runs-band-fine {
+    border-radius: 3px;
+    background-color: var(--accent);
+    forced-color-adjust: none;
+  }
+  .glim-runs-band-none {
+    height: 3px;
+    border-radius: 9999px;
+    background-color: var(--stone-surface3);
+  }
+  .glim-runs-band-dates {
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+  }
+  .glim-runs-band-date {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 4px;
+    height: 1rem;
+  }
+  .glim-runs-band-label {
+    position: absolute;
+    top: 0;
+    white-space: nowrap;
+  }
+  .glim-runs-band-label[data-align="start"] { inset-inline-start: 0; }
+  .glim-runs-band-label[data-align="middle"] {
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+  .glim-runs-band-label[data-align="middle"]:dir(rtl) { translate: 50% 0; }
+  .glim-runs-band-label[data-align="end"] { inset-inline-end: 0; }
+  .glim-runs-band-label[data-today] {
+    color: var(--stone-text);
+    font-weight: 600;
+  }
+
+  /* The runs by day: a list a day under its name, each run one row with a dot
+     for how it went, and on a busy day one row that holds the quiet runs. On a
+     phone what a run did moves to a line of its own under the name. */
+  .glim-run-days {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+  }
+  .glim-run-day {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .glim-run-day-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin: 0;
+    padding-inline: var(--space-2);
+    font-size: var(--text-subline);
+    font-weight: 400;
+  }
+  .glim-run-day-name {
+    color: var(--stone-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  .glim-run-day-date { color: var(--stone-text-sub); }
+  .glim-run-day-total {
+    margin-inline-start: auto;
+    color: var(--stone-text-sub);
+  }
+  .glim-run-day-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+    list-style: none;
+  }
+  .glim-run-day-list > li + li { border-top: 1px solid var(--stone-border); }
+  :is(.glim-run-row, .glim-run-fold, .glim-run-day-empty) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2) var(--space-8);
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: var(--space-4) var(--space-8);
+    border: 0;
+    background: none;
+    color: var(--stone-text-sub);
+    font: inherit;
+    font-size: var(--text-subline);
+    text-align: start;
+  }
+  :is(.glim-run-row, .glim-run-fold) { cursor: pointer; }
+  :is(.glim-run-row, .glim-run-fold):hover { background-color: var(--hover); }
+  .glim-run-row { flex-wrap: wrap; row-gap: var(--space-1); }
+  .glim-run-day-empty {
+    gap: var(--space-6);
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+  }
+  .glim-run-fold { gap: var(--space-6); }
+  .glim-run-day-empty::before,
+  :is(.glim-run-row-dot, .glim-run-fold-dot) {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .glim-run-day-empty::before {
+    content: "";
+    box-sizing: border-box;
+    border: 1px solid var(--stone-text-muted);
+  }
+  .glim-run-fold-dot {
+    box-sizing: border-box;
+    border: 1px solid var(--status-ok-solid);
+  }
+  .glim-run-row-dot { background-color: var(--status-ok-solid); }
+  .glim-run-row-dot[data-state="running"] { background-color: var(--accent); }
+  .glim-run-row-dot[data-state="fail"] { background-color: var(--status-fail-solid); }
+  .glim-run-row-dot[data-state="warn"] { background-color: var(--status-warn-solid); }
+  .glim-run-row-dot[data-state="stopped"] { background-color: var(--status-neutral-solid); }
+  .glim-run-row-name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--stone-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .glim-run-row-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    order: 1;
+    flex-basis: 100%;
+    min-width: 0;
+    padding-inline-start: calc(7px + var(--space-8));
+  }
+  .glim-run-part { white-space: nowrap; }
+  .glim-run-part--warn {
+    color: var(--status-warn-text);
+    font-weight: 600;
+  }
+  .glim-run-row-failure {
+    color: var(--status-fail-text);
+    overflow-wrap: anywhere;
+  }
+  :is(.glim-run-row-took, .glim-run-row-time) {
+    flex: none;
+    text-align: end;
+    white-space: nowrap;
+  }
+  .glim-run-row-time {
+    color: var(--stone-text);
+    font-weight: 500;
+  }
+  .glim-run-fold-words {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .glim-run-fold-toggle {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--stone-text);
+  }
+  .glim-run-fold-toggle > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    transition: rotate var(--motion-control-dur) var(--motion-ease);
+  }
+  .glim-run-fold[aria-expanded="true"] .glim-run-fold-toggle > svg { rotate: 180deg; }
+  @media (min-width: 40rem) {
+    .glim-run-row {
+      display: grid;
+      grid-template-columns: auto minmax(6rem, 13rem) minmax(0, 1fr) 4rem 6rem;
+    }
+    .glim-run-row-summary {
+      order: 0;
+      padding-inline-start: 0;
+    }
   }
 
   /* The sub-card (rule 1): a titled group that lies on its card, with no
@@ -7107,6 +8184,22 @@
   .glim-menu:not([data-pointer]) .glim-menu-item:not(:disabled):focus-visible {
     background-color: var(--accent-raised);
     color: var(--accent-contrast);
+  }
+  /* A row that cannot be undone asks in place, as a ConfirmButton does. The
+     class is doubled so the question outranks the lit row it also is. */
+  .glim-menu .glim-menu-item.glim-menu-item--asking.glim-menu-item--asking:not(:disabled) {
+    background-color: var(--status-fail-solid);
+    color: var(--stone-surface);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .glim-menu-item--asking {
+      --confirm-button-drain: light-dark(color-mix(in oklab, var(--status-fail-solid), black 22%), color-mix(in oklab, var(--status-fail-solid), white 30%));
+      background-image: linear-gradient(var(--confirm-button-drain), var(--confirm-button-drain));
+      background-repeat: no-repeat;
+      background-position: left center;
+      animation: glim-confirm-button-drain 4000ms linear forwards;
+    }
+    :root:not([data-motion='off']) [dir='rtl'] .glim-menu-item--asking { background-position: right center; }
   }
   .glim-menu-item:disabled {
     color: color-mix(in oklab, var(--stone-text) 38%, transparent);
@@ -7507,6 +8600,7 @@
   .glim-field-row--wide > .glim-field-row-controls { grid-column: 2 / -1; }
   .glim-field-row-controls {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: var(--space-4) var(--space-6);
@@ -7523,6 +8617,9 @@
       grid-column: 1 / -1;
     }
     .glim-field-row-controls { flex: 1 1 13rem; }
+    /* A switch, a value or a number keeps its own width, so it stays beside
+       its name wherever the two fit (rule 35). */
+    .glim-field-row-controls:has(> :is([data-glim="Toggle"], .glim-pill, [data-glim="NumberField"], [data-glim="TimePicker"]):only-child) { flex: 0 0 auto; }
   }
   @container field-row (max-width: 26rem) {
     .glim-field-row-controls { flex: 1 1 13rem; }
@@ -8156,6 +9253,7 @@
   .glim-connection-badges .glim-badge--ok { background: linear-gradient(var(--status-ok-bg), var(--status-ok-bg)) var(--stone-surface); }
   .glim-connection-badges .glim-badge--fail { background: linear-gradient(var(--status-fail-bg), var(--status-fail-bg)) var(--stone-surface); }
   .glim-connection-badges .glim-badge--active { background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--stone-surface); }
+  .glim-connection-badges .glim-badge--warn { background: linear-gradient(var(--status-warn-bg), var(--status-warn-bg)) var(--stone-surface); }
   .glim-connection-badges .glim-badge--neutral { background-color: color-mix(in srgb, var(--stone-surface2), var(--stone-surface3)); }
   .glim-connection-about {
     display: flex;
@@ -8170,10 +9268,22 @@
     margin: 0;
     overflow-wrap: anywhere;
   }
+  /* Rows in a list stand as tall as one with a space meter, their content in
+     the middle, so the tiles at their start line up down the card. */
+  .glim-connection-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .glim-connection-list > .glim-connection { min-height: 7rem; }
+  .glim-connection-list > .glim-connection > .glim-connection-main { justify-content: center; }
   @container connection (max-width: 30rem) {
     .glim-connection-tile { width: 4.5rem; }
     .glim-connection-mark { width: 2rem; height: 2rem; }
     .glim-connection-main { padding-inline: var(--space-6); }
+    /* One or two buttons leave the status enough room to stand beside it. A
+       third would break an address in two, and a space meter needs the width. */
+    .glim-connection-foot:not(:has(.glim-connection-actions > :nth-child(3), .glim-meter-space)) > .glim-connection-about { flex-basis: 5rem; }
   }
   /* A contrast theme forces the ground and the glyphs but not a mark's inline
      fills, which would stay white on its white. */
@@ -8306,7 +9416,7 @@
   }
   .glim-copy > .glim-input { flex: 1; }
 
-  /* A confirm button (ConfirmButton) rests in the accent like every button.
+  /* A confirm button (ConfirmButton) rests in the tone of the buttons around it.
      Armed by its first press it takes the solid danger hue, so the next
      press plainly does it, and a deeper fill drains
      over the time it waits before it falls back. The deeper fill moves away
@@ -8316,6 +9426,12 @@
   .glim-confirm-button {
     --confirm-button-armed: 4000ms;
     --confirm-button-drain: light-dark(color-mix(in oklab, var(--status-fail-solid), black 22%), color-mix(in oklab, var(--status-fail-solid), white 30%));
+  }
+  /* At rest it hugs its own words down to the smallest floor, as the answers
+     in a foot do, and only the question widens it. Reactive words open inside
+     the box on hover, so there it keeps the floor of its stage. */
+  .glim-confirm-button:not(.glim-reactive) {
+    min-width: var(--btn-w-xs);
   }
   .glim-confirm-button--armed,
   .glim-confirm-button--armed:not(:disabled):hover {
@@ -8407,10 +9523,38 @@
     background-color: var(--stone-surface2);
   }
   .glim-meter-track--quiet > .glim-meter-fill { background-color: var(--stone-text-muted); }
-  :is(button, a):is(:hover, :focus-visible) .glim-meter-track--quiet:not(.glim-meter-track--full) > .glim-meter-fill {
+  :is(button, a):is(:hover, :focus-visible) .glim-meter-track--quiet:not(.glim-meter-track--full, .glim-meter-track--warn) > .glim-meter-fill {
     background-color: var(--accent);
   }
   .glim-meter-track--full .glim-meter-fill { background-color: var(--status-fail-solid); }
+  .glim-meter-track--warn .glim-meter-fill { background-color: var(--status-warn-solid); }
+  /* The space meter: how full a disk or a storage is, as a bar with what is
+     used under its start and what is free under its end. Its track is a wash
+     of the muted text rather than a surface, so it reads on a card and in the
+     well of a row alike. */
+  .glim-meter-space {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: 26rem;
+    margin-top: var(--space-2);
+  }
+  .glim-meter-track--space {
+    width: 100%;
+    height: 0.5rem;
+    background-color: color-mix(in srgb, var(--stone-text-muted) 18%, transparent);
+  }
+  /* The two lines keep to their ends of the bar. On a narrow row each wraps
+     within its own half, so the free line never drops under the used one. */
+  .glim-meter-space-legend {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-8);
+    font-size: var(--text-meta);
+    color: var(--stone-text-sub);
+  }
+  .glim-meter-space-legend > :last-child { text-align: end; }
   .glim-active .glim-meter-track { background-color: color-mix(in srgb, var(--accent-contrast) 22%, transparent); }
   .glim-active .glim-meter-fill { background-color: var(--accent-contrast); }
 
@@ -8481,30 +9625,60 @@
     display: none;
   }
 
-  /* One instance, or one app with a row per instance. The mark stands at the
-     start, the name with its badges, the facts and the actions beside it. */
+  /* One instance, or one app with a row per instance, built as a connected
+     service is (ConnectionRow): the app's logo on a tile the card's whole
+     height at its start, the name with its badges, the facts, the rows and the
+     actions beside it. The head's wrapper steps aside, so the tile, the head,
+     the rows and the foot share one grid. The tile takes the card's hue over
+     the raised surface, so a logo in any colour stands off it. */
   .glim-instance {
-    --instance-mark: 5.5rem;
+    --instance-tile: 5.5rem;
+    --instance-logo: 3rem;
     container: instance / inline-size;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     min-width: 0;
     overflow: hidden;
   }
-  .glim-instance-top {
-    display: flex;
-    align-items: flex-start;
-  }
-  /* A card in a taller row grows below its body, so the rows stay under the
-     head and only the foot moves down. */
-  .glim-instance-top:last-child { flex: 1; }
+  .glim-instance-top { display: contents; }
   .glim-instance-mark {
-    flex: none;
-    width: var(--instance-mark);
-    height: var(--instance-mark);
-    margin-block: var(--space-8) var(--space-7);
-    margin-inline-start: var(--space-8);
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: var(--instance-tile);
+    height: auto;
+    min-height: calc(var(--instance-logo) + 2 * var(--space-6));
+    margin: 0;
+    padding: var(--space-6) calc((var(--instance-tile) - var(--instance-logo)) / 2);
+    background: linear-gradient(var(--item-hue-soft, var(--accent-soft)), var(--item-hue-soft, var(--accent-soft))) var(--stone-surface2);
     object-fit: contain;
+  }
+  span.glim-instance-mark {
+    display: grid;
+    place-items: center;
+  }
+  span.glim-instance-mark > svg {
+    width: var(--instance-logo);
+    height: var(--instance-logo);
+  }
+  .glim-instance-main,
+  .glim-instance-body,
+  .glim-instance > .glim-instance-acts { grid-column: 2; }
+  /* Without rows the head fills the card, so its foot stands at the bottom
+     of a card a taller neighbour stretches. With rows only the foot moves down. */
+  .glim-instance-top:last-child > .glim-instance-main { grid-row: 1 / -1; }
+  .glim-instance > .glim-instance-acts { align-self: end; }
+  /* A badge stays a size below the buttons, as on a connected service. */
+  .glim-instance-badges .glim-badge {
+    --badge-h: 1.5rem;
+    --badge-px: 0.625rem;
+  }
+  /* The glyph of a kind of instance (KindGlyph). */
+  .glim-kind-glyph {
+    display: inline-flex;
+    flex: none;
   }
   .glim-instance-main {
     flex: 1;
@@ -8570,10 +9744,98 @@
   }
   .glim-instance > .glim-instance-acts { padding: 0 var(--space-8) var(--space-7); }
   .glim-instance-note {
+    margin: 0;
     margin-inline-end: auto;
     color: var(--stone-text-sub);
     font-size: var(--text-subline);
   }
+
+  /* The cards of one app. Every row takes the tallest card's height, so the
+     cards of an app line up, and each app's grid keeps a height of its own. */
+  .glim-instance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 32rem));
+    grid-auto-rows: 1fr;
+    gap: var(--space-8);
+  }
+
+  /* The roles one instance fills for another, a row of small toggles that
+     wraps on a narrow screen. */
+  .glim-role-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .glim-role-toggle-wrap {
+    display: inline-flex;
+    min-width: 0;
+  }
+  .glim-role-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-3) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--motion-control-dur) var(--motion-ease), color var(--motion-control-dur) var(--motion-ease);
+  }
+  .glim-role-toggle-glyph {
+    display: inline-flex;
+    flex: none;
+  }
+  .glim-role-toggle-glyph svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .glim-role-toggle-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .glim-role-toggle-name {
+    font-size: var(--text-meta);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .glim-role-toggle-line {
+    font-size: var(--text-meta);
+    white-space: nowrap;
+  }
+  .glim-role-toggle[data-state="on"] {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .glim-role-toggle[data-state="on"]:hover { background-color: var(--accent-hover); }
+  .glim-role-toggle[data-state="on"] .glim-role-toggle-line { opacity: 0.8; }
+  /* Asked for and not yet allowed: the accent's outline, dashed. */
+  .glim-role-toggle[data-state="waiting"] {
+    color: var(--accent-ink);
+    outline: 1.5px dashed var(--accent);
+    outline-offset: -1.5px;
+  }
+  .glim-role-toggle[data-state="off"] {
+    color: var(--stone-text-muted);
+    box-shadow: inset 0 0 0 1px var(--stone-border);
+  }
+  .glim-role-toggle:is([data-state="off"], [data-state="waiting"]):hover {
+    background-color: var(--hover);
+    color: var(--stone-text-sub);
+  }
+  .glim-role-toggle[data-armed] {
+    background-color: var(--status-warn-wash);
+    color: var(--status-warn-text);
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    outline: 0;
+  }
+  .glim-role-toggle[data-armed]:hover { background-color: var(--status-warn-wash-hover); }
+  .glim-role-toggle[data-armed] .glim-role-toggle-line { opacity: 1; }
 
   /* The places one app runs, one row each on the second surface. */
   .glim-instance-rows {
@@ -8665,6 +9927,7 @@
     gap: var(--space-4);
     font-weight: 600;
   }
+  .glim-field-row .glim-fortress-switch-name { font-weight: inherit; }
   .glim-fortress-sub {
     color: var(--stone-text-sub);
     font-size: var(--text-subline);
@@ -8844,6 +10107,10 @@
     color: var(--status-fail-text);
     font-size: var(--text-subline);
   }
+  /* The membership row and its error line sit on the card like its other rows. */
+  .glim-fortress-membership {
+    display: contents;
+  }
   /* The status window of a member without pages of its own: its mark in the
      notch, the state, a short list per section and where its settings are. */
   .glim-status-title {
@@ -8925,10 +10192,8 @@
      width rather than the window's. */
   @container instance (max-width: 30rem) {
     .glim-instance-mark {
-      width: 3.75rem;
-      height: 3.75rem;
-      margin-block: var(--space-7) var(--space-6);
-      margin-inline-start: var(--space-7);
+      --instance-tile: 4.5rem;
+      --instance-logo: 2.5rem;
     }
     .glim-instance-main { padding: var(--space-7) var(--space-7) var(--space-6); }
   }
@@ -9004,7 +10269,7 @@
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
     :root {
-      --motion-spin-dur: 2.4s;
+      --motion-spin-dur: 1.2s;
       --motion-skeleton-dur: 2.8s;
       --motion-skeleton-glow: 60%;
       --motion-sheet-dur: 160ms;
@@ -9016,7 +10281,7 @@
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
     :root[data-motion='wild'] {
-      --motion-spin-dur: 1.5s;
+      --motion-spin-dur: 0.8s;
       --motion-skeleton-dur: 1.6s;
       --motion-skeleton-glow: 100%;
       --motion-sheet-dur: 300ms;
@@ -9040,7 +10305,7 @@
 
 @layer components {
   :root[data-motion='storm'] {
-    --motion-spin-dur: 0.9s;
+    --motion-spin-dur: 0.5s;
     --motion-skeleton-dur: 1s;
     --motion-skeleton-glow: 100%;
     --motion-sheet-dur: 460ms;
@@ -9091,7 +10356,7 @@
   }
   .glim-busy-ring-arc--inner {
     inset: calc(var(--ring-th) * 2.6);
-    transform: rotate(-0.4turn);
+    rotate: -0.4turn;
   }
   .glim-busy-ring-arc::before {
     content: "";
@@ -9464,7 +10729,7 @@
     width: 0.875rem;
     height: 0.875rem;
   }
-  .glim-field-row > .glim-field-error {
+  :is(.glim-field-row, .glim-field-row-controls) > .glim-field-error {
     justify-content: flex-end;
     margin-top: 0;
   }
@@ -11254,6 +12519,98 @@
     .glim-scroll-thumb {
       forced-color-adjust: none;
       background-color: ButtonText;
+    }
+  }
+}
+
+/* Browsers without relative colours, such as Chromium before 119 and Firefox
+   before 128, drop every colour above that is mixed from another, which leaves
+   cards clear and text in the browser's own colour. Each of those rules stands
+   here once more with plain values. The stone is the default accent's whatever
+   the tone, and relativeColour.test.ts holds it to the formulas above. */
+@supports not (color: oklch(from red l c h)) {
+  :root,
+  [data-theme] {
+    --stone-ground: light-dark(#f8f7f3, #13100b);
+    --stone-sidebar: light-dark(#fefdfb, #1c1914);
+    --stone-surface: light-dark(#fefefd, #201e18);
+    --stone-surface2: light-dark(#f1f0ec, #2e2b25);
+    --stone-surface3: light-dark(#e1dfdb, #403d37);
+    --stone-hover-raised: light-dark(#d3d1cb, #55524c);
+    --surface-overlay: light-dark(#ffffff, #2a2722);
+    --toggle-off: light-dark(#8e8c86, #716e68);
+    --toggle-knob: light-dark(#ffffff, #181610);
+    --stone-border: light-dark(#e1dfdb, #302e28);
+    --stone-text: light-dark(#181612, #f0eeeb);
+    --stone-text-sub: light-dark(#524f49, #c0bdb8);
+    --stone-text-muted: light-dark(#6c6962, #98958e);
+    --sidebar-text: light-dark(#35332d, #dad7d1);
+    --field-placeholder: light-dark(#524f49, #c0bdb8);
+    --accent-ink: light-dark(var(--accent-ink-light, color-mix(in oklab, var(--accent), black 42%)), var(--accent-ink-dark, color-mix(in oklab, var(--accent), white 25%)));
+  }
+
+  [data-oled] {
+    --stone-ground: light-dark(#f8f7f3, #000000);
+    --stone-sidebar: light-dark(#fefdfb, #1d1a15);
+    --stone-surface: light-dark(#fefefd, #1d1a15);
+    --stone-surface2: light-dark(#f1f0ec, #2b2923);
+    --stone-surface3: light-dark(#e1dfdb, #393630);
+    --stone-hover-raised: light-dark(#d3d1cb, #4c4942);
+    --surface-overlay: light-dark(#ffffff, #2b2923);
+    --stone-border: light-dark(#e1dfdb, #2b2923);
+  }
+
+  @media (prefers-contrast: more) {
+    :root,
+    [data-theme] {
+      --stone-border: light-dark(#716e68, #8f8c85);
+      --stone-text-sub: light-dark(#35332d, #dad7d1);
+      --stone-text-muted: light-dark(#524f49, #c0bdb8);
+      --sidebar-text: light-dark(#181612, #f0eeeb);
+      --field-placeholder: light-dark(#35332d, #dad7d1);
+      --accent-ink: light-dark(var(--accent-ink-light, color-mix(in oklab, var(--accent), black 55%)), var(--accent-ink-dark, color-mix(in oklab, var(--accent), white 50%)));
+    }
+  }
+
+  :root[data-contrast="more"],
+  :root[data-contrast="more"] [data-theme] {
+    --stone-border: light-dark(#716e68, #8f8c85);
+    --stone-text-sub: light-dark(#35332d, #dad7d1);
+    --stone-text-muted: light-dark(#524f49, #c0bdb8);
+    --sidebar-text: light-dark(#181612, #f0eeeb);
+    --field-placeholder: light-dark(#35332d, #dad7d1);
+    --accent-ink: light-dark(var(--accent-ink-light, color-mix(in oklab, var(--accent), black 55%)), var(--accent-ink-dark, color-mix(in oklab, var(--accent), white 50%)));
+  }
+
+  :root,
+  [data-theme],
+  [data-rainbow] .glim-hue,
+  [data-oled],
+  [data-oled][data-rainbow] .glim-hue {
+    --hover: light-dark(color-mix(in oklab, var(--stone-surface3), var(--accent) 10%), color-mix(in oklab, var(--stone-surface2), var(--accent) 10%));
+    --hover-raised: light-dark(color-mix(in oklab, var(--stone-hover-raised), var(--accent) 10%), color-mix(in oklab, var(--stone-surface3), var(--accent) 10%));
+  }
+
+  @layer components {
+    :root :is(.glim-hue-own, .glim-hue-own .glim-hue),
+    :root[data-oled] :is(.glim-hue-own, .glim-hue-own .glim-hue) {
+      --hover: light-dark(color-mix(in oklab, var(--stone-surface3), var(--accent) 10%), color-mix(in oklab, var(--stone-surface2), var(--accent) 10%));
+      --hover-raised: light-dark(color-mix(in oklab, var(--stone-hover-raised), var(--accent) 10%), color-mix(in oklab, var(--stone-surface3), var(--accent) 10%));
+    }
+    .glim-art {
+      --art-accent-shade: light-dark(color-mix(in oklab, var(--accent), color-mix(in oklab, var(--accent-ink), black 20%)), color-mix(in oklab, var(--art-accent) 76%, black));
+    }
+    :where([data-oled]) :where(.glim-brand-tile, .glim-connection-tile, .glim-give-coin--own, .glim-give-network--own) {
+      --tile-edge: transparent;
+    }
+    :where(:root[data-layout="flat"]) :is(.glim-card, .glim-panel) {
+      --stone-surface2: light-dark(#ecebe7, #2e2b25);
+    }
+    :where(:root[data-layout="flat"][data-oled]) :is(.glim-card, .glim-panel) {
+      --stone-surface2: light-dark(#ecebe7, #2b2923);
+    }
+    .glim-avatar--toned {
+      color: light-dark(color-mix(in oklab, var(--avatar-tone), black 18%), var(--avatar-tone));
     }
   }
 }

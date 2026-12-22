@@ -1,6 +1,9 @@
 /* The installer's pictures stand on the window's card, where the stone of a body nearly meets the card in the dark.
-   Their stone leans toward the text colour, lighter on a dark card and darker on a light one. */
+   Their stone leans toward the text colour there. On the light card it is GlimStone's own. */
 .own-art {
-  --art-stone: color-mix(in oklab, var(--stone-surface3), var(--stone-text) 20%);
+  --art-stone: light-dark(
+    color-mix(in oklab, var(--stone-surface3) 72%, var(--stone-text)),
+    color-mix(in oklab, var(--stone-surface3), var(--stone-text) 20%)
+  );
   --art-stone-shade: color-mix(in oklab, var(--art-stone) 62%, var(--art-deep));
 }
