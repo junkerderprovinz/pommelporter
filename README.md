@@ -10,6 +10,7 @@
   <a href="https://github.com/junkerderprovinz/pommelporter/actions/workflows/style.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/pommelporter/style.yml?branch=main&label=Style&style=for-the-badge&logo=githubactions&logoColor=white" alt="Style" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/pommelporter/releases/latest"><img src="https://img.shields.io/github/v/release/junkerderprovinz/pommelporter?style=for-the-badge&logo=github&logoColor=white&label=Release&color=FCC419" alt="Release" height="36"></a>&nbsp;
   <a href="https://pkg.go.dev/github.com/junkerderprovinz/pommelporter"><img src="https://img.shields.io/github/go-mod/go-version/junkerderprovinz/pommelporter?style=for-the-badge&logo=go&logoColor=white&label=Go&color=00ADD8" alt="Go" height="36"></a>&nbsp;
+  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&logo=gnu&logoColor=white" alt="License: AGPL-3.0" height="36"></a>
 </p>
 
