@@ -55,27 +55,24 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 <p><a id="2-what-it-looks-like" href="#2-what-it-looks-like"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/2-what-it-looks-like-dark.svg"><img src=".github/assets/sections/2-what-it-looks-like.svg" alt="2. What it looks like" width="100%"></picture></a></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/folder.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/folder-light.png" alt="PommelPorter&#x27;s folder picker with a button for each drive" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/folder.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/folder-light.png" alt="PommelPorter&#x27;s folder picker with a button for each drive" width="100%"></picture><br>
+  The folder picker has a button for every drive, so your app can live wherever there is room.
+</p>
 
-### Any folder, on any drive
+<br><br>
 
-The folder picker has a button for every drive, so your app can live wherever there is room.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/progress.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/progress-light.png" alt="An installation in progress, step by step" width="100%"></picture><br>
+  You see each step of the installation as it runs, and if one fails, it says why.
+</p>
 
-<br>
+<br><br>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/progress.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/progress-light.png" alt="An installation in progress, step by step" width="100%"></picture></p>
-
-### Every step in plain sight
-
-You see each step as it runs. If one fails, it says why.
-
-<br>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/uninstall.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/uninstall-light.png" alt="The uninstall page listing what goes and what stays" width="100%"></picture></p>
-
-### Out again, your data stays
-
-Before anything goes, the uninstaller lists what it removes and what it keeps.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/uninstall.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/pommelporter/main/.github/assets/screenshots/uninstall-light.png" alt="The uninstall page listing what goes and what stays" width="100%"></picture><br>
+  Before anything goes, the uninstaller lists what it removes and what it keeps.
+</p>
 
 <br>
 
