@@ -44,10 +44,17 @@ input,
   color: color-mix(in oklab, var(--stone-text) 38%, transparent);
 }
 
-/* The picture on the done page, under the logo and above its words. */
+/* The picture on the done page, under the logo and above its words. It gives
+   way to the notes below it before they have to scroll. */
 .pp-finish {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 999;
   width: 8.5rem;
+  min-height: 3.5rem;
+}
+.pp-finish svg {
+  min-height: 0;
 }
 .pp-finish svg,
 .glim-empty-art svg {

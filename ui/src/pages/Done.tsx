@@ -54,36 +54,43 @@ export function Done({
         )
       }
     >
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <Picture draw={installed ? installedSvg : uninstalledSvg} className="pp-finish" />
-        <p className="text-title font-semibold text-stone-text">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 text-center">
+        {/* Two notes need the room of the picture. */}
+        {!(failed.length > 0 && names.length > 0) && (
+          <Picture draw={installed ? installedSvg : uninstalledSvg} className="pp-finish" />
+        )}
+        <p className="shrink-0 text-title font-semibold text-stone-text">
           {t(installed ? 'done.installed' : 'done.uninstalled', { name: info.name })}
         </p>
         {!installed && <p className="max-w-md text-body text-stone-textSub">{stays(info, 'note')}</p>}
-        {installed && failed.length > 0 && (
-          <div role="alert" className="glim-well flex max-w-md flex-col gap-1 px-4 py-2.5 text-start">
-            {failed.map(({ choice }) => (
-              <p key={choice.id} className="flex items-start gap-2 text-sm text-stone-text">
-                <IconWarning className="mt-0.5 shrink-0 text-statusWarn" width={14} height={14} />
-                <span>{choiceFailed(choice)}</span>
-              </p>
-            ))}
-            <Details id="choice-details" lines={failed.map(({ choice, error }) => `${choiceLabel(choice)}: ${error}`)} />
-          </div>
-        )}
-        {installed && names.length > 0 && (
-          <div className="glim-well flex max-w-md flex-col gap-1 px-4 py-2.5 text-start">
-            <p className="text-sm text-stone-text">{t('done.later', { name: info.name, list: nameList(names) })}</p>
-            {later.map((f, i) => (
-              <p key={f.id} className="text-subline text-stone-textSub">
-                {t('done.reason', { component: names[i]!, reason: reasonText(f) })}
-              </p>
-            ))}
-            {errors.length > 0 && <Details id="fetch-details" lines={errors} />}
+        {installed && (failed.length > 0 || names.length > 0) && (
+          <div className="flex min-h-0 flex-col items-center gap-4 overflow-y-auto">
+            {failed.length > 0 && (
+              <div role="alert" className="glim-well flex max-w-md flex-col gap-1 px-4 py-2.5 text-start">
+                {failed.map(({ choice }) => (
+                  <p key={choice.id} className="flex items-start gap-2 text-sm text-stone-text">
+                    <IconWarning className="mt-0.5 shrink-0 text-statusWarn" width={14} height={14} />
+                    <span>{choiceFailed(choice)}</span>
+                  </p>
+                ))}
+                <Details id="choice-details" lines={failed.map(({ choice, error }) => `${choiceLabel(choice)}: ${error}`)} />
+              </div>
+            )}
+            {names.length > 0 && (
+              <div className="glim-well flex max-w-md flex-col gap-1 px-4 py-2.5 text-start">
+                <p className="text-sm text-stone-text">{t('done.later', { name: info.name, list: nameList(names) })}</p>
+                {later.map((f, i) => (
+                  <p key={f.id} className="text-subline text-stone-textSub">
+                    {t('done.reason', { component: names[i]!, reason: reasonText(f) })}
+                  </p>
+                ))}
+                {errors.length > 0 && <Details id="fetch-details" lines={errors} />}
+              </div>
+            )}
           </div>
         )}
         {launchError && (
-          <p role="alert" dir="auto" className="max-w-md text-subline text-statusFail">
+          <p role="alert" dir="auto" className="max-w-md shrink-0 text-subline text-statusFail">
             {launchError}
           </p>
         )}
