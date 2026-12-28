@@ -55,3 +55,35 @@ func TestTheUpdateFolderLetsUsersChangeOnlyTheSettings(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// An open handle that shares no deletion keeps a link in place while the rest
+// of the folder is cleared.
+func TestALinkInPlaceOfTheLogIsRefused(t *testing.T) {
+	needAdmin(t)
+	base := safeBase(t)
+	dir, target := filepath.Join(base, "App"), filepath.Join(base, "target")
+	if err := os.Mkdir(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(target, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(dir, "update.log")
+	if err := os.Symlink(target, link); err != nil {
+		t.Skip(err)
+	}
+	p, err := windows.UTF16PtrFromString(link)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h, err := windows.CreateFile(p, windows.GENERIC_READ, windows.FILE_SHARE_READ, nil,
+		windows.OPEN_EXISTING, windows.FILE_FLAG_OPEN_REPARSE_POINT, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer windows.CloseHandle(h)
+
+	if err := prepareData(dir, nil, "en"); err == nil {
+		t.Error("the folder counts as safe with a link in place of the log")
+	}
+}

@@ -57,8 +57,8 @@ func prepareData(dir string, writer *windows.SID, language string) error {
 		// harmless unless it has the log's name.
 		os.Remove(filepath.Join(dir, e.Name()))
 	}
-	if attrs, err := attributes(filepath.Join(dir, "update.log")); err == nil && isDir(attrs) {
-		return errors.New("update.log in " + dir + " is a folder")
+	if attrs, err := attributes(filepath.Join(dir, "update.log")); err == nil && (isDir(attrs) || isLink(attrs)) {
+		return errors.New("update.log in " + dir + " is a folder or a link and could not be removed")
 	}
 
 	settings := filepath.Join(dir, settingsFile)
