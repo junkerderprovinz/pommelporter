@@ -4,6 +4,27 @@ Every release is written by hand. The full notes for each release are in
 [`.github/release-notes/`](.github/release-notes/) and on the
 [releases page](https://github.com/junkerderprovinz/pommelporter/releases).
 
+## 1.3.5 - 2026-12-28
+
+**TL;DR:** The updater is stricter about its log file, and the last page keeps its buttons free. Nothing to do for you.
+
+## 🧩 Adopting apps
+
+- **Moving up:** `go get github.com/junkerderprovinz/pommelporter@v1.3.5`. Your code stays as it is.
+
+## 🎨 Design
+
+- **The window follows GlimStone 5.4.5.** The info mark is a small filled square, and the drive buttons in the folder chooser are as wide as their letters.
+
+## ⚡ Improved
+
+- **Fresh building blocks.** Wails 3.2.0.
+
+## 🐛 Fixed
+
+- **The last page keeps its buttons free.** When a driver and a download both failed, the two notes covered Close and part of Start.
+- **The update log has to be a real file.** If a link sits in its place and can't be removed, the updater stops and says so.
+
 ## 1.3.4 - 2026-12-22
 
 Some programs just won't leave the party. The installer now waits by the door for a few seconds instead of storming off.
