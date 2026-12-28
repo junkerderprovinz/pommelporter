@@ -6,6 +6,7 @@ import { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Folder, Installer } from '../bridge';
 import { t } from '../i18n';
+import { watchButtonRowFit } from '../glimstone/buttonRow';
 import { Badge } from '../glimstone/react/Badge';
 import { Button } from '../glimstone/react/Button';
 import { IconFolder } from './icons';
@@ -136,7 +137,7 @@ export function FolderChooser({
         </form>
 
         {roots.length > 1 && (
-          <div role="group" aria-label={t('chooser.drives')} className="glim-sel glim-sel--chip glim-sel--inline flex-wrap" dir="ltr">
+          <div role="group" aria-label={t('chooser.drives')} className="glim-sel glim-sel--chip flex-wrap" dir="ltr">
             {roots.map((root) => {
               const on = root === activeRoot;
               return (
@@ -145,7 +146,7 @@ export function FolderChooser({
                   type="button"
                   aria-pressed={on}
                   onClick={() => go(root)}
-                  className={`glim-sel-seg h-7 min-w-14 px-3 text-sm${on ? ' glim-active' : ''}`}
+                  className={`glim-sel-seg h-7 px-3 text-sm${on ? ' glim-active' : ''}`}
                 >
                   {root}
                 </button>
@@ -219,15 +220,17 @@ export function FolderChooser({
         )}
 
         <footer className="flex items-center justify-end gap-3 pt-1">
-          <Button label={t('button.cancel')} labelKey="button.cancel" tone="neutral" size="key" onClick={onClose} />
-          <Button
-            label={t('button.use')}
-            labelKey="button.use"
-            tone="accent"
-            size="key"
-            disabled={text.trim() === ''}
-            onClick={() => onPick(text.trim())}
-          />
+          <div ref={watchButtonRowFit} className="glim-button-row">
+            <Button label={t('button.cancel')} labelKey="button.cancel" tone="neutral" size="key" onClick={onClose} />
+            <Button
+              label={t('button.use')}
+              labelKey="button.use"
+              tone="accent"
+              size="key"
+              disabled={text.trim() === ''}
+              onClick={() => onPick(text.trim())}
+            />
+          </div>
         </footer>
       </div>
     </div>,

@@ -118,21 +118,41 @@ export function defaultWidth(size: SelectSize): SelectWidth {
   return size === "field" ? "fill" : "steady";
 }
 
-// Below the trigger on the side its text starts from; where that does not fit,
-// ending where the trigger ends or above it.
-export const SELECT_POSITIONING: {
-  placement: "bottom-start";
-  flip: ("top-start" | "bottom-end" | "top-end")[];
+type SelectSide = "bottom-start" | "top-start" | "bottom-end" | "top-end";
+
+export interface SelectPositioning {
+  placement: SelectSide;
+  flip: SelectSide[];
   gutter: number;
   overflowPadding: number;
   fitViewport: boolean;
-} = {
+  getAnchorElement?: () => HTMLElement | null;
+}
+
+// Below the trigger on the side its text starts from; where that does not fit,
+// ending where the trigger ends or above it.
+export const SELECT_POSITIONING: SelectPositioning = {
   placement: "bottom-start",
   flip: ["top-start", "bottom-end", "top-end"],
   gutter: 4,
   overflowPadding: 8,
   fitViewport: true,
 };
+
+/**
+ * Where a dropdown of this size opens. An inset one belongs to the field around
+ * it, so its list hangs below that field and ends where the field ends, and
+ * what the field says stays in sight.
+ */
+export function selectPositioning(size: SelectSize, trigger: () => HTMLElement | null | undefined): SelectPositioning {
+  if (size !== "inset") return SELECT_POSITIONING;
+  return {
+    ...SELECT_POSITIONING,
+    placement: "bottom-end",
+    flip: ["top-end", "bottom-start", "top-start"],
+    getAnchorElement: () => trigger()?.closest(".glim-select")?.parentElement ?? null,
+  };
+}
 
 export function isSubmenu<T extends string, G>(e: SelectEntry<T, G>): e is SelectSubmenu<T, G> {
   return "options" in e;
@@ -253,7 +273,9 @@ export function shake(el: HTMLElement): () => void {
     inner = requestAnimationFrame(() => el.classList.add("glim-shake"));
   });
   const done = (e: AnimationEvent) => {
-    if (e.target === el) el.classList.remove("glim-shake");
+    if (e.target !== el) return;
+    el.classList.remove("glim-shake");
+    el.removeEventListener("animationend", done);
   };
   el.addEventListener("animationend", done);
   return () => {
@@ -269,13 +291,14 @@ export function shake(el: HTMLElement): () => void {
  * hidden (data-aligning) for the frames the machine takes to place it and
  * then grows out of that row. Where the window is too short above, the list
  * stops 8px below its top. The shift goes on the list, inside the positioner
- * the machine owns, so the machine's next placement keeps it. Returns the
- * teardown.
+ * the machine owns, so the machine's next placement keeps it. The list of an
+ * inset trigger stays below its field. Returns the teardown.
  */
 export function alignOverTrigger(list: HTMLElement, trigger: HTMLElement, value: string | null): () => void {
-  list.setAttribute("data-aligning", "");
   list.style.translate = "";
   list.style.transformOrigin = "";
+  if (trigger.classList.contains(SIZE_CLASS.inset)) return () => {};
+  list.setAttribute("data-aligning", "");
   let frame = requestAnimationFrame(() => {
     frame = requestAnimationFrame(() => {
       const row = value === null ? null : list.querySelector<HTMLElement>(`[data-value="${CSS.escape(value)}"]`);

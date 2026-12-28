@@ -1,3 +1,4 @@
+import { InfoMark } from "./InfoMark.tsx";
 import { useTipBubble } from "./useTipBubble.tsx";
 
 // A neutral (i) icon beside a label that reveals a short help text on hover and
@@ -28,11 +29,7 @@ export function InfoBubble({ tip, onAccent = false }: { tip: string; onAccent?: 
         onClick={(e) => e.preventDefault()}
         className={onAccent ? "glim-info-icon glim-info-icon--on-accent" : "glim-info-icon"}
       >
-        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
-          <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.3" />
-          <circle cx="8" cy="4.6" r="0.9" fill="currentColor" />
-          <path d="M8 7v4.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-        </svg>
+        <InfoMark />
       </span>
       {tooltip.bubble}
     </>

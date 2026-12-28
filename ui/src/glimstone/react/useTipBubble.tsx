@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, trackInputModality, portalTarget, type BubbleKind } from "@glimstone/core";
+import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, shakeDisabledControls, trackInputModality, portalTarget, type BubbleKind } from "@glimstone/core";
 
 // The one hover and focus tooltip, as a hook. The "(i)" of InfoBubble, a
 // bare IconTipButton, a SelectorTab segment and a Button whose text the label
@@ -84,7 +84,10 @@ export function useTipBubble(tip?: string, disabled = false, { kind = "tip", sho
     setOpen(false);
   }
   useEffect(() => timer.cancel, [timer]);
-  useEffect(trackInputModality, []);
+  useEffect(() => {
+    trackInputModality();
+    shakeDisabledControls();
+  }, []);
   function showOnFocus() {
     if (tip && !pointerWasLast()) setOpen(true);
   }

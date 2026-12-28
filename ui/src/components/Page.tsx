@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { watchButtonRowFit } from '../glimstone/buttonRow';
 
 /**
  * One step of the wizard inside the window's card: its content under the logo
@@ -19,8 +20,9 @@ export function Page({
       <main className="glim-page-enter flex min-h-0 flex-1 flex-col">{children}</main>
       <footer className="flex min-h-[var(--btn-h-key)] items-center gap-3">
         {start}
-        <span className="flex-1" />
-        {actions}
+        <div ref={watchButtonRowFit} className="glim-button-row ms-auto">
+          {actions}
+        </div>
       </footer>
     </div>
   );
