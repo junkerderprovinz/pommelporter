@@ -34,6 +34,50 @@ describe('the dictionaries', () => {
   });
 });
 
+// The words that betray the other form of address. French, Indonesian, Malay,
+// Hindi, Russian and Ukrainian speak to the reader politely, the rest as a
+// friend would.
+const otherForm: Record<string, string> = {
+  bg: 'вас ви ваш вашите изберете въведете създайте',
+  ca: 'vostè vostra vostres trieu escriviu creeu',
+  cs: 'vás vám vaše vyberte zadejte vytvořte nainstalujete',
+  el: 'σας εσάς επιλέξτε πληκτρολογήστε δημιουργήστε',
+  es: 'usted elija escriba cree',
+  et: 'teie teile valige sisestage looge',
+  fa: 'شما کنید بسازید',
+  fi: 'teille valitkaa kirjoittakaa luokaa',
+  fr: 'tu ton tes toi choisis',
+  gl: 'vostede escolla escriba cree',
+  he: 'לכם שלכם בחרו הזינו',
+  hi: 'तुम तुम्हारी तुम्हारे चुनो',
+  hr: 'vas vam vaše odaberite unesite stvorite instalirate',
+  hu: 'önnek adjon válasszon válassza hozzon beállításai adatai',
+  id: 'kamu',
+  it: 'vostre scelga inserisca',
+  lt: 'jums jūsų pasirinkite įveskite sukurkite',
+  lv: 'jums jūsu izvēlieties ievadiet izveidojiet',
+  ms: 'kamu',
+  nl: 'uw',
+  pl: 'państwa wybierzcie wpiszcie',
+  pt: 'suas escreva escolha crie',
+  ro: 'dumneavoastră alegeți introduceți creați',
+  ru: 'тебя тебе тобой твои выбери введи создай',
+  sk: 'vás vám vaše vyberte zadajte vytvorte nainštalujete',
+  sl: 'vas vam vaše izberite vnesite ustvarite namestite',
+  sr: 'вас вам ваша изаберите унесите направите инсталирате',
+  tr: 'sizin ayarlarınız verileriniz seçin girin oluşturun',
+  uk: 'тебе тобі тобою твої вибери введи створи',
+};
+
+describe('the form of address', () => {
+  it.each(Object.entries(otherForm))('%s keeps to one', (code, words) => {
+    const inWord = '[\\p{L}\\p{M}\\u200c]';
+    const other = new RegExp(`(?<!${inWord})(?:${words.replaceAll(' ', '|')})(?!${inWord})`, 'giu');
+    const dict = dictionaries.find(([c]) => c === code)![1];
+    expect(Object.entries(dict).filter(([, text]) => text.match(other))).toEqual([]);
+  });
+});
+
 describe('the language pick', () => {
   it('takes the base of a regional tag', () => {
     expect(pickLanguage('de-AT')).toBe('de');

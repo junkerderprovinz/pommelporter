@@ -28,7 +28,7 @@ export const fr: Dict = {
   'welcome.repair': '{name} {version} est déjà installé. Le réinstaller le répare, et vos réglages restent tels quels.',
 
   'options.folder': "Dossier d'installation",
-  'options.folderHint': "{name} se met à jour tout seul en arrière-plan. Le programme d'installation prépare pour cela le dossier que tu choisis.",
+  'options.folderHint': "{name} se met à jour tout seul en arrière-plan. Le programme d'installation prépare pour cela le dossier que vous choisissez.",
   'options.startMenu': 'Entrée dans le menu Démarrer',
   'options.menu': 'Entrée dans le menu des applications',
   'options.desktop': 'Raccourci sur le bureau',

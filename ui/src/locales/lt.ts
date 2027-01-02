@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 
 export const lt: Dict = {
-  'title.chooser': 'Pasirinkite aplanką',
+  'title.chooser': 'Pasirink aplanką',
 
   'button.next': 'Toliau',
   'button.back': 'Atgal',
@@ -23,9 +23,9 @@ export const lt: Dict = {
 
   'welcome.byline': 'Versija {version}, {publisher}',
   'welcome.windows': 'Taip {name} bus įdiegta visiems, kurie naudojasi šiuo kompiuteriu.',
-  'welcome.linux': 'Taip {name} bus įdiegta jums šiame kompiuteryje.',
-  'welcome.update': '{name} {old} jau įdiegta. Ją pakeis versija {version}, o jūsų nustatymai liks tokie patys.',
-  'welcome.repair': '{name} {version} jau įdiegta. Įdiegus iš naujo ji bus pataisyta, o jūsų nustatymai liks tokie patys.',
+  'welcome.linux': 'Taip {name} bus įdiegta tau šiame kompiuteryje.',
+  'welcome.update': '{name} {old} jau įdiegta. Ją pakeis versija {version}, o tavo nustatymai liks tokie patys.',
+  'welcome.repair': '{name} {version} jau įdiegta. Įdiegus iš naujo ji bus pataisyta, o tavo nustatymai liks tokie patys.',
 
   'options.folder': 'Diegimo aplankas',
   'options.folderHint': '{name} pats atsinaujina fone. Diegimo programa tam paruošia tavo pasirinktą aplanką.',
@@ -33,12 +33,12 @@ export const lt: Dict = {
   'options.menu': 'Įrašas programų meniu',
   'options.desktop': 'Nuoroda darbalaukyje',
 
-  'refusal.relative': 'Įveskite visą kelią, prasidedantį disko raide, pavyzdžiui, C:\\.',
-  'refusal.notLocal': 'Šis aplankas yra tinklo, USB ar optiniame diske. Pasirinkite aplanką šio kompiuterio vidiniame diske.',
-  'refusal.noAcl': 'Šis diskas negali riboti, kas keičia jo failus, kaip ir FAT bei exFAT. Pasirinkite aplanką NTFS diske.',
-  'refusal.notEmpty': 'Šiame aplanke jau yra kitų failų. Pasirinkite tuščią aplanką arba sukurkite naują.',
-  'refusal.link': 'Šis aplankas arba aukščiau esantis yra nuoroda į kitą vietą. Pasirinkite tikrąjį aplanką.',
-  'refusal.file': 'Failas tokiu pavadinimu jau yra. Pasirinkite aplanką.',
+  'refusal.relative': 'Įvesk visą kelią, prasidedantį disko raide, pavyzdžiui, C:\\.',
+  'refusal.notLocal': 'Šis aplankas yra tinklo, USB ar optiniame diske. Pasirink aplanką šio kompiuterio vidiniame diske.',
+  'refusal.noAcl': 'Šis diskas negali riboti, kas keičia jo failus, kaip ir FAT bei exFAT. Pasirink aplanką NTFS diske.',
+  'refusal.notEmpty': 'Šiame aplanke jau yra kitų failų. Pasirink tuščią aplanką arba sukurk naują.',
+  'refusal.link': 'Šis aplankas arba aukščiau esantis yra nuoroda į kitą vietą. Pasirink tikrąjį aplanką.',
+  'refusal.file': 'Failas tokiu pavadinimu jau yra. Pasirink aplanką.',
   'refusal.fixed': 'Šioje sistemoje {name} visada diegiama į įprastą savo aplanką.',
 
   'chooser.path': 'Aplanko kelias',
@@ -71,7 +71,7 @@ export const lt: Dict = {
 
   'done.installed': '{name} įdiegta.',
   'done.uninstalled': '{name} pašalinta.',
-  'done.kept': 'Jūsų nustatymai ir duomenys liko vietoje.',
+  'done.kept': 'Tavo nustatymai ir duomenys liko vietoje.',
   'done.later': 'Pirmą kartą paleistas {name} pats atsisiųs: {list}.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Tai nepavyko: {choice}',
@@ -86,6 +86,6 @@ export const lt: Dict = {
   'confirm.kept': 'Lieka',
   'confirm.program': 'Programa ir jos aplankas',
   'confirm.updates': 'Automatiniai naujinimai',
-  'confirm.data': 'Jūsų nustatymai ir duomenys',
+  'confirm.data': 'Tavo nustatymai ir duomenys',
   'confirm.windowData': 'Taip pat ištrinti tai, ką prisimena {name} langas, pvz., kalbą ir išvaizdą',
 };

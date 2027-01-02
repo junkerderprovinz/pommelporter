@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 
 export const tr: Dict = {
-  'title.chooser': 'Klasör seçin',
+  'title.chooser': 'Klasör seç',
 
   'button.next': 'İleri',
   'button.back': 'Geri',
@@ -23,9 +23,9 @@ export const tr: Dict = {
 
   'welcome.byline': 'Sürüm {version}, {publisher}',
   'welcome.windows': 'Bu, {name} uygulamasını bu bilgisayarı kullanan herkes için kurar.',
-  'welcome.linux': 'Bu, {name} uygulamasını bu bilgisayarda sizin için kurar.',
-  'welcome.update': '{name} {old} zaten kurulu. Yerine {version} sürümü gelir, ayarlarınız olduğu gibi kalır.',
-  'welcome.repair': '{name} {version} zaten kurulu. Yeniden kurmak onu onarır, ayarlarınız olduğu gibi kalır.',
+  'welcome.linux': 'Bu, {name} uygulamasını bu bilgisayarda senin için kurar.',
+  'welcome.update': '{name} {old} zaten kurulu. Yerine {version} sürümü gelir, ayarların olduğu gibi kalır.',
+  'welcome.repair': '{name} {version} zaten kurulu. Yeniden kurmak onu onarır, ayarların olduğu gibi kalır.',
 
   'options.folder': 'Kurulum klasörü',
   'options.folderHint': '{name} arka planda kendini güncel tutar. Yükleyici, seçtiğin klasörü bunun için hazırlar.',
@@ -33,12 +33,12 @@ export const tr: Dict = {
   'options.menu': 'Uygulama menüsü girdisi',
   'options.desktop': 'Masaüstü kısayolu',
 
-  'refusal.relative': 'Sürücü harfiyle başlayan tam bir yol girin, örneğin C:\\.',
-  'refusal.notLocal': 'Bu klasör bir ağ, USB veya optik sürücüde. Bu bilgisayarın dahili bir diskinde klasör seçin.',
-  'refusal.noAcl': 'Bu sürücü, dosyalarını kimin değiştireceğini sınırlayamaz; FAT ve exFAT böyledir. NTFS sürücüde bir klasör seçin.',
-  'refusal.notEmpty': 'Bu klasörde zaten başka dosyalar var. Boş bir klasör seçin veya yeni bir klasör oluşturun.',
-  'refusal.link': 'Bu klasör veya üstündeki bir klasör başka bir yere bağlantı. Gerçek klasörü seçin.',
-  'refusal.file': 'Bu adda bir dosya zaten var. Bunun yerine bir klasör seçin.',
+  'refusal.relative': 'Sürücü harfiyle başlayan tam bir yol gir, örneğin C:\\.',
+  'refusal.notLocal': 'Bu klasör bir ağ, USB veya optik sürücüde. Bu bilgisayarın dahili bir diskinde klasör seç.',
+  'refusal.noAcl': 'Bu sürücü, dosyalarını kimin değiştireceğini sınırlayamaz; FAT ve exFAT böyledir. NTFS sürücüde bir klasör seç.',
+  'refusal.notEmpty': 'Bu klasörde zaten başka dosyalar var. Boş bir klasör seç veya yeni bir klasör oluştur.',
+  'refusal.link': 'Bu klasör veya üstündeki bir klasör başka bir yere bağlantı. Gerçek klasörü seç.',
+  'refusal.file': 'Bu adda bir dosya zaten var. Bunun yerine bir klasör seç.',
   'refusal.fixed': 'Bu sistemde {name} her zaman kendi olağan klasörüne kurulur.',
 
   'chooser.path': 'Klasör yolu',
@@ -71,7 +71,7 @@ export const tr: Dict = {
 
   'done.installed': '{name} kuruldu.',
   'done.uninstalled': '{name} kaldırıldı.',
-  'done.kept': 'Ayarlarınız ve verileriniz hâlâ yerinde.',
+  'done.kept': 'Ayarların ve verilerin hâlâ yerinde.',
   'done.later': '{name}, ilk açılışta şunları kendisi indirecek: {list}.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Bu işlem başarısız oldu: {choice}',
@@ -86,6 +86,6 @@ export const tr: Dict = {
   'confirm.kept': 'Kalır',
   'confirm.program': 'Program ve klasörü',
   'confirm.updates': 'Otomatik güncellemeler',
-  'confirm.data': 'Ayarlarınız ve verileriniz',
+  'confirm.data': 'Ayarların ve verilerin',
   'confirm.windowData': '{name} penceresinin hatırladıkları da silinsin, örneğin dil ve görünüm',
 };

@@ -23,9 +23,9 @@ export const pt: Dict = {
 
   'welcome.byline': 'Versão {version} de {publisher}',
   'welcome.windows': 'Isto instala o {name} para todas as pessoas que usam este computador.',
-  'welcome.linux': 'Isto instala o {name} para si neste computador.',
-  'welcome.update': 'O {name} {old} já está instalado. Isto substitui-o pela versão {version} e as suas definições ficam como estão.',
-  'welcome.repair': 'O {name} {version} já está instalado. Instalá-lo de novo repara-o e as suas definições ficam como estão.',
+  'welcome.linux': 'Isto instala o {name} para ti neste computador.',
+  'welcome.update': 'O {name} {old} já está instalado. Isto substitui-o pela versão {version} e as tuas definições ficam como estão.',
+  'welcome.repair': 'O {name} {version} já está instalado. Instalá-lo de novo repara-o e as tuas definições ficam como estão.',
 
   'options.folder': 'Pasta de instalação',
   'options.folderHint': '{name} mantém-se atualizado em segundo plano. O instalador prepara para isso a pasta que escolheres.',
@@ -33,12 +33,12 @@ export const pt: Dict = {
   'options.menu': 'Entrada no menu de aplicações',
   'options.desktop': 'Atalho no ambiente de trabalho',
 
-  'refusal.relative': 'Escreva um caminho completo que comece por uma letra de unidade, como C:\\.',
-  'refusal.notLocal': 'Esta pasta está numa unidade de rede, USB ou ótica. Escolha uma num disco interno deste computador.',
-  'refusal.noAcl': 'Esta unidade não consegue limitar quem altera os seus ficheiros, como acontece com FAT e exFAT. Escolha uma pasta numa unidade NTFS.',
-  'refusal.notEmpty': 'Esta pasta já tem outros ficheiros. Escolha uma pasta vazia ou crie uma nova.',
-  'refusal.link': 'Esta pasta, ou uma acima dela, é uma ligação para outro sítio. Escolha a pasta real.',
-  'refusal.file': 'Já existe um ficheiro com este nome. Escolha antes uma pasta.',
+  'refusal.relative': 'Escreve um caminho completo que comece por uma letra de unidade, como C:\\.',
+  'refusal.notLocal': 'Esta pasta está numa unidade de rede, USB ou ótica. Escolhe uma num disco interno deste computador.',
+  'refusal.noAcl': 'Esta unidade não consegue limitar quem altera os seus ficheiros, como acontece com FAT e exFAT. Escolhe uma pasta numa unidade NTFS.',
+  'refusal.notEmpty': 'Esta pasta já tem outros ficheiros. Escolhe uma pasta vazia ou cria uma nova.',
+  'refusal.link': 'Esta pasta, ou uma acima dela, é uma ligação para outro sítio. Escolhe a pasta real.',
+  'refusal.file': 'Já existe um ficheiro com este nome. Escolhe antes uma pasta.',
   'refusal.fixed': 'Neste sistema, o {name} vai sempre para a sua pasta habitual.',
 
   'chooser.path': 'Caminho da pasta',
@@ -71,7 +71,7 @@ export const pt: Dict = {
 
   'done.installed': 'O {name} está instalado.',
   'done.uninstalled': 'O {name} foi desinstalado.',
-  'done.kept': 'As suas definições e dados continuam lá.',
+  'done.kept': 'As tuas definições e dados continuam lá.',
   'done.later': 'O {name} transfere {list} por si próprio no primeiro arranque.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Isto não funcionou: {choice}',
@@ -86,6 +86,6 @@ export const pt: Dict = {
   'confirm.kept': 'Fica',
   'confirm.program': 'O programa e a sua pasta',
   'confirm.updates': 'Atualizações automáticas',
-  'confirm.data': 'As suas definições e dados',
+  'confirm.data': 'As tuas definições e dados',
   'confirm.windowData': 'Apagar também o que a janela do {name} memoriza, como o idioma e o aspeto',
 };

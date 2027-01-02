@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 
 export const sk: Dict = {
-  'title.chooser': 'Vyberte priečinok',
+  'title.chooser': 'Vyber priečinok',
 
   'button.next': 'Ďalej',
   'button.back': 'Späť',
@@ -22,10 +22,10 @@ export const sk: Dict = {
   'button.use': 'Použiť tento priečinok',
 
   'welcome.byline': 'Verzia {version} od {publisher}',
-  'welcome.windows': 'Takto nainštalujete {name} pre všetkých, ktorí tento počítač používajú.',
-  'welcome.linux': 'Takto nainštalujete {name} pre seba na tomto počítači.',
-  'welcome.update': '{name} {old} je už nainštalovaný. Nahradí ho verzia {version} a vaše nastavenia zostanú, ako sú.',
-  'welcome.repair': '{name} {version} je už nainštalovaný. Nová inštalácia ho opraví a vaše nastavenia zostanú, ako sú.',
+  'welcome.windows': 'Takto nainštaluješ {name} pre všetkých, ktorí tento počítač používajú.',
+  'welcome.linux': 'Takto nainštaluješ {name} pre seba na tomto počítači.',
+  'welcome.update': '{name} {old} je už nainštalovaný. Nahradí ho verzia {version} a tvoje nastavenia zostanú, ako sú.',
+  'welcome.repair': '{name} {version} je už nainštalovaný. Nová inštalácia ho opraví a tvoje nastavenia zostanú, ako sú.',
 
   'options.folder': 'Priečinok inštalácie',
   'options.folderHint': '{name} sa sám aktualizuje na pozadí. Inštalátor na to pripraví priečinok, ktorý vyberieš.',
@@ -33,12 +33,12 @@ export const sk: Dict = {
   'options.menu': 'Položka v ponuke aplikácií',
   'options.desktop': 'Odkaz na pracovnej ploche',
 
-  'refusal.relative': 'Zadajte úplnú cestu, ktorá začína písmenom jednotky, napríklad C:\\.',
-  'refusal.notLocal': 'Tento priečinok je na sieťovej, USB alebo optickej jednotke. Vyberte priečinok na disku zabudovanom v tomto počítači.',
-  'refusal.noAcl': 'Táto jednotka nevie obmedziť, kto mení jej súbory, rovnako ako FAT a exFAT. Vyberte priečinok na jednotke NTFS.',
-  'refusal.notEmpty': 'V tomto priečinku už sú iné súbory. Vyberte prázdny priečinok alebo vytvorte nový.',
-  'refusal.link': 'Tento priečinok alebo niektorý nad ním je odkaz inam. Vyberte skutočný priečinok.',
-  'refusal.file': 'Súbor s týmto názvom už existuje. Vyberte priečinok.',
+  'refusal.relative': 'Zadaj úplnú cestu, ktorá začína písmenom jednotky, napríklad C:\\.',
+  'refusal.notLocal': 'Tento priečinok je na sieťovej, USB alebo optickej jednotke. Vyber priečinok na disku zabudovanom v tomto počítači.',
+  'refusal.noAcl': 'Táto jednotka nevie obmedziť, kto mení jej súbory, rovnako ako FAT a exFAT. Vyber priečinok na jednotke NTFS.',
+  'refusal.notEmpty': 'V tomto priečinku už sú iné súbory. Vyber prázdny priečinok alebo vytvor nový.',
+  'refusal.link': 'Tento priečinok alebo niektorý nad ním je odkaz inam. Vyber skutočný priečinok.',
+  'refusal.file': 'Súbor s týmto názvom už existuje. Vyber priečinok.',
   'refusal.fixed': 'V tomto systéme ide {name} vždy do svojho obvyklého priečinka.',
 
   'chooser.path': 'Cesta k priečinku',
@@ -71,7 +71,7 @@ export const sk: Dict = {
 
   'done.installed': '{name} je nainštalovaný.',
   'done.uninstalled': '{name} je odinštalovaný.',
-  'done.kept': 'Vaše nastavenia a údaje tu zostali.',
+  'done.kept': 'Tvoje nastavenia a údaje tu zostali.',
   'done.later': '{name} si pri prvom spustení sám stiahne {list}.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Toto sa nepodarilo: {choice}',
@@ -86,6 +86,6 @@ export const sk: Dict = {
   'confirm.kept': 'Zostane',
   'confirm.program': 'Program a jeho priečinok',
   'confirm.updates': 'Automatické aktualizácie',
-  'confirm.data': 'Vaše nastavenia a údaje',
+  'confirm.data': 'Tvoje nastavenia a údaje',
   'confirm.windowData': 'Vymazať aj to, čo si pamätá okno {name}, napríklad jazyk a vzhľad',
 };

@@ -23,9 +23,9 @@ export const hu: Dict = {
 
   'welcome.byline': 'Verzió: {version}, kiadó: {publisher}',
   'welcome.windows': 'Ez mindenkinek telepíti a(z) {name} programot, aki ezt a számítógépet használja.',
-  'welcome.linux': 'Ez önnek telepíti a(z) {name} programot ezen a számítógépen.',
-  'welcome.update': 'A(z) {name} {old} már telepítve van. A(z) {version} verzió váltja fel, a beállításai változatlanok maradnak.',
-  'welcome.repair': 'A(z) {name} {version} már telepítve van. Az újratelepítés kijavítja, a beállításai változatlanok maradnak.',
+  'welcome.linux': 'Ez neked telepíti a(z) {name} programot ezen a számítógépen.',
+  'welcome.update': 'A(z) {name} {old} már telepítve van. A(z) {version} verzió váltja fel, a beállításaid változatlanok maradnak.',
+  'welcome.repair': 'A(z) {name} {version} már telepítve van. Az újratelepítés kijavítja, a beállításaid változatlanok maradnak.',
 
   'options.folder': 'Telepítési mappa',
   'options.folderHint': 'A(z) {name} a háttérben magától frissül. A telepítő ehhez előkészíti a választott mappát.',
@@ -33,12 +33,12 @@ export const hu: Dict = {
   'options.menu': 'Bejegyzés az alkalmazásmenüben',
   'options.desktop': 'Parancsikon az asztalon',
 
-  'refusal.relative': 'Adjon meg teljes elérési utat meghajtóbetűvel, például C:\\.',
-  'refusal.notLocal': 'Ez a mappa hálózati, USB- vagy optikai meghajtón van. Válasszon mappát a számítógép beépített lemezén.',
-  'refusal.noAcl': 'Ez a meghajtó nem tudja korlátozni, ki módosítja a fájljait, ahogy a FAT és az exFAT sem. Válasszon mappát NTFS-meghajtón.',
-  'refusal.notEmpty': 'Ebben a mappában már vannak más fájlok. Válasszon üres mappát, vagy hozzon létre újat.',
-  'refusal.link': 'Ez a mappa vagy egy fölötte lévő máshová mutató hivatkozás. Válassza a valódi mappát.',
-  'refusal.file': 'Már van ilyen nevű fájl. Válasszon inkább mappát.',
+  'refusal.relative': 'Adj meg teljes elérési utat meghajtóbetűvel, például C:\\.',
+  'refusal.notLocal': 'Ez a mappa hálózati, USB- vagy optikai meghajtón van. Válassz mappát a számítógép beépített lemezén.',
+  'refusal.noAcl': 'Ez a meghajtó nem tudja korlátozni, ki módosítja a fájljait, ahogy a FAT és az exFAT sem. Válassz mappát NTFS-meghajtón.',
+  'refusal.notEmpty': 'Ebben a mappában már vannak más fájlok. Válassz üres mappát, vagy hozz létre újat.',
+  'refusal.link': 'Ez a mappa vagy egy fölötte lévő máshová mutató hivatkozás. Válaszd a valódi mappát.',
+  'refusal.file': 'Már van ilyen nevű fájl. Válassz inkább mappát.',
   'refusal.fixed': 'Ezen a rendszeren a(z) {name} mindig a megszokott mappájába kerül.',
 
   'chooser.path': 'Mappa elérési útja',
@@ -71,7 +71,7 @@ export const hu: Dict = {
 
   'done.installed': 'A(z) {name} telepítve.',
   'done.uninstalled': 'A(z) {name} eltávolítva.',
-  'done.kept': 'A beállításai és adatai megmaradtak.',
+  'done.kept': 'A beállításaid és adataid megmaradtak.',
   'done.later': 'A(z) {name} az első indításkor maga tölti le: {list}.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Ez nem sikerült: {choice}',
@@ -86,6 +86,6 @@ export const hu: Dict = {
   'confirm.kept': 'Megmarad',
   'confirm.program': 'A program és a mappája',
   'confirm.updates': 'Automatikus frissítések',
-  'confirm.data': 'A beállításai és adatai',
+  'confirm.data': 'A beállításaid és adataid',
   'confirm.windowData': 'Annak törlése is, amit a(z) {name} ablaka megjegyez, például a nyelv és a megjelenés',
 };

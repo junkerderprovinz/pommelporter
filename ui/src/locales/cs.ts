@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 
 export const cs: Dict = {
-  'title.chooser': 'Vyberte složku',
+  'title.chooser': 'Vyber složku',
 
   'button.next': 'Další',
   'button.back': 'Zpět',
@@ -22,10 +22,10 @@ export const cs: Dict = {
   'button.use': 'Použít tuto složku',
 
   'welcome.byline': 'Verze {version} od {publisher}',
-  'welcome.windows': 'Tím nainstalujete {name} pro všechny, kdo tento počítač používají.',
-  'welcome.linux': 'Tím nainstalujete {name} pro sebe na tomto počítači.',
-  'welcome.update': '{name} {old} už je nainstalovaný. Nahradí ho verze {version} a vaše nastavení zůstane, jak je.',
-  'welcome.repair': '{name} {version} už je nainstalovaný. Nová instalace ho opraví a vaše nastavení zůstane, jak je.',
+  'welcome.windows': 'Tím nainstaluješ {name} pro všechny, kdo tento počítač používají.',
+  'welcome.linux': 'Tím nainstaluješ {name} pro sebe na tomto počítači.',
+  'welcome.update': '{name} {old} už je nainstalovaný. Nahradí ho verze {version} a tvoje nastavení zůstane, jak je.',
+  'welcome.repair': '{name} {version} už je nainstalovaný. Nová instalace ho opraví a tvoje nastavení zůstane, jak je.',
 
   'options.folder': 'Složka instalace',
   'options.folderHint': '{name} se sám aktualizuje na pozadí. Instalátor k tomu připraví složku, kterou vybereš.',
@@ -33,12 +33,12 @@ export const cs: Dict = {
   'options.menu': 'Položka v nabídce aplikací',
   'options.desktop': 'Zástupce na ploše',
 
-  'refusal.relative': 'Zadejte úplnou cestu začínající písmenem jednotky, třeba C:\\.',
-  'refusal.notLocal': 'Tato složka je na síťové, USB nebo optické jednotce. Vyberte složku na disku vestavěném v tomto počítači.',
-  'refusal.noAcl': 'Tato jednotka neumí omezit, kdo mění její soubory, stejně jako FAT a exFAT. Vyberte složku na jednotce NTFS.',
-  'refusal.notEmpty': 'V této složce už jsou jiné soubory. Vyberte prázdnou složku nebo vytvořte novou.',
-  'refusal.link': 'Tato složka nebo některá nad ní je odkaz jinam. Vyberte skutečnou složku.',
-  'refusal.file': 'Soubor s tímto názvem už existuje. Vyberte složku.',
+  'refusal.relative': 'Zadej úplnou cestu začínající písmenem jednotky, třeba C:\\.',
+  'refusal.notLocal': 'Tato složka je na síťové, USB nebo optické jednotce. Vyber složku na disku vestavěném v tomto počítači.',
+  'refusal.noAcl': 'Tato jednotka neumí omezit, kdo mění její soubory, stejně jako FAT a exFAT. Vyber složku na jednotce NTFS.',
+  'refusal.notEmpty': 'V této složce už jsou jiné soubory. Vyber prázdnou složku nebo vytvoř novou.',
+  'refusal.link': 'Tato složka nebo některá nad ní je odkaz jinam. Vyber skutečnou složku.',
+  'refusal.file': 'Soubor s tímto názvem už existuje. Vyber složku.',
   'refusal.fixed': 'V tomto systému jde {name} vždy do své obvyklé složky.',
 
   'chooser.path': 'Cesta ke složce',
@@ -71,7 +71,7 @@ export const cs: Dict = {
 
   'done.installed': '{name} je nainstalovaný.',
   'done.uninstalled': '{name} je odinstalovaný.',
-  'done.kept': 'Vaše nastavení a data tu zůstala.',
+  'done.kept': 'Tvoje nastavení a data tu zůstala.',
   'done.later': '{name} si při prvním spuštění sám stáhne {list}.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Tohle se nepovedlo: {choice}',
@@ -86,6 +86,6 @@ export const cs: Dict = {
   'confirm.kept': 'Zůstane',
   'confirm.program': 'Program a jeho složka',
   'confirm.updates': 'Automatické aktualizace',
-  'confirm.data': 'Vaše nastavení a data',
+  'confirm.data': 'Tvoje nastavení a data',
   'confirm.windowData': 'Smazat také, co si okno {name} pamatuje, třeba jazyk a vzhled',
 };

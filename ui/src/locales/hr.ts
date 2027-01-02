@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 
 export const hr: Dict = {
-  'title.chooser': 'Odaberite mapu',
+  'title.chooser': 'Odaberi mapu',
 
   'button.next': 'Dalje',
   'button.back': 'Natrag',
@@ -22,10 +22,10 @@ export const hr: Dict = {
   'button.use': 'Koristi ovu mapu',
 
   'welcome.byline': 'Verzija {version}, {publisher}',
-  'welcome.windows': 'Ovime instalirate {name} za sve koji koriste ovo računalo.',
-  'welcome.linux': 'Ovime instalirate {name} za sebe na ovom računalu.',
-  'welcome.update': '{name} {old} već je instaliran. Zamijenit će ga verzija {version}, a vaše postavke ostaju kakve jesu.',
-  'welcome.repair': '{name} {version} već je instaliran. Ponovna instalacija ga popravlja, a vaše postavke ostaju kakve jesu.',
+  'welcome.windows': 'Ovime instaliraš {name} za sve koji koriste ovo računalo.',
+  'welcome.linux': 'Ovime instaliraš {name} za sebe na ovom računalu.',
+  'welcome.update': '{name} {old} već je instaliran. Zamijenit će ga verzija {version}, a tvoje postavke ostaju kakve jesu.',
+  'welcome.repair': '{name} {version} već je instaliran. Ponovna instalacija ga popravlja, a tvoje postavke ostaju kakve jesu.',
 
   'options.folder': 'Mapa instalacije',
   'options.folderHint': '{name} se sam ažurira u pozadini. Instalacijski program za to priprema mapu koju odabereš.',
@@ -33,12 +33,12 @@ export const hr: Dict = {
   'options.menu': 'Stavka u izborniku aplikacija',
   'options.desktop': 'Prečac na radnoj površini',
 
-  'refusal.relative': 'Unesite potpunu putanju koja počinje slovom pogona, na primjer C:\\.',
-  'refusal.notLocal': 'Ova je mapa na mrežnom, USB ili optičkom pogonu. Odaberite mapu na ugrađenom disku ovog računala.',
-  'refusal.noAcl': 'Ovaj pogon ne može ograničiti tko mijenja njegove datoteke, kao kod FAT-a i exFAT-a. Odaberite mapu na NTFS pogonu.',
-  'refusal.notEmpty': 'U ovoj su mapi već druge datoteke. Odaberite praznu mapu ili stvorite novu.',
-  'refusal.link': 'Ova mapa, ili neka iznad nje, poveznica je na drugo mjesto. Odaberite pravu mapu.',
-  'refusal.file': 'Datoteka s tim nazivom već postoji. Odaberite mapu.',
+  'refusal.relative': 'Unesi potpunu putanju koja počinje slovom pogona, na primjer C:\\.',
+  'refusal.notLocal': 'Ova je mapa na mrežnom, USB ili optičkom pogonu. Odaberi mapu na ugrađenom disku ovog računala.',
+  'refusal.noAcl': 'Ovaj pogon ne može ograničiti tko mijenja njegove datoteke, kao kod FAT-a i exFAT-a. Odaberi mapu na NTFS pogonu.',
+  'refusal.notEmpty': 'U ovoj su mapi već druge datoteke. Odaberi praznu mapu ili stvori novu.',
+  'refusal.link': 'Ova mapa, ili neka iznad nje, poveznica je na drugo mjesto. Odaberi pravu mapu.',
+  'refusal.file': 'Datoteka s tim nazivom već postoji. Odaberi mapu.',
   'refusal.fixed': 'Na ovom sustavu {name} uvijek ide u svoju uobičajenu mapu.',
 
   'chooser.path': 'Putanja mape',
@@ -71,7 +71,7 @@ export const hr: Dict = {
 
   'done.installed': '{name} je instaliran.',
   'done.uninstalled': '{name} je deinstaliran.',
-  'done.kept': 'Vaše postavke i podaci i dalje su tu.',
+  'done.kept': 'Tvoje postavke i podaci i dalje su tu.',
   'done.later': '{name} će pri prvom pokretanju sam preuzeti {list}.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Ovo nije uspjelo: {choice}',
@@ -86,6 +86,6 @@ export const hr: Dict = {
   'confirm.kept': 'Ostaje',
   'confirm.program': 'Program i njegova mapa',
   'confirm.updates': 'Automatska ažuriranja',
-  'confirm.data': 'Vaše postavke i podaci',
+  'confirm.data': 'Tvoje postavke i podaci',
   'confirm.windowData': 'Izbrisati i ono što prozor aplikacije {name} pamti, poput jezika i izgleda',
 };

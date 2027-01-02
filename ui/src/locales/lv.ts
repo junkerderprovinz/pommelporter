@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 
 export const lv: Dict = {
-  'title.chooser': 'Izvēlieties mapi',
+  'title.chooser': 'Izvēlies mapi',
 
   'button.next': 'Tālāk',
   'button.back': 'Atpakaļ',
@@ -23,9 +23,9 @@ export const lv: Dict = {
 
   'welcome.byline': 'Versija {version}, {publisher}',
   'welcome.windows': 'Tā {name} tiks instalēta visiem, kas lieto šo datoru.',
-  'welcome.linux': 'Tā {name} tiks instalēta jums šajā datorā.',
-  'welcome.update': '{name} {old} jau ir instalēta. To aizstās versija {version}, un jūsu iestatījumi paliks tādi paši.',
-  'welcome.repair': '{name} {version} jau ir instalēta. Atkārtota instalēšana to salabo, un jūsu iestatījumi paliks tādi paši.',
+  'welcome.linux': 'Tā {name} tiks instalēta tev šajā datorā.',
+  'welcome.update': '{name} {old} jau ir instalēta. To aizstās versija {version}, un tavi iestatījumi paliks tādi paši.',
+  'welcome.repair': '{name} {version} jau ir instalēta. Atkārtota instalēšana to salabo, un tavi iestatījumi paliks tādi paši.',
 
   'options.folder': 'Instalēšanas mape',
   'options.folderHint': '{name} pats atjauninās fonā. Instalētājs šim nolūkam sagatavo tevis izvēlēto mapi.',
@@ -33,12 +33,12 @@ export const lv: Dict = {
   'options.menu': 'Ieraksts lietotņu izvēlnē',
   'options.desktop': 'Saīsne darbvirsmā',
 
-  'refusal.relative': 'Ievadiet pilnu ceļu, kas sākas ar diska burtu, piemēram, C:\\.',
-  'refusal.notLocal': 'Šī mape atrodas tīkla, USB vai optiskajā diskā. Izvēlieties mapi šī datora iebūvētajā diskā.',
-  'refusal.noAcl': 'Šis disks nevar ierobežot, kas maina tā failus, kā tas ir ar FAT un exFAT. Izvēlieties mapi NTFS diskā.',
-  'refusal.notEmpty': 'Šajā mapē jau ir citi faili. Izvēlieties tukšu mapi vai izveidojiet jaunu.',
-  'refusal.link': 'Šī mape vai kāda virs tās ir saite uz citu vietu. Izvēlieties īsto mapi.',
-  'refusal.file': 'Fails ar šādu nosaukumu jau pastāv. Izvēlieties mapi.',
+  'refusal.relative': 'Ievadi pilnu ceļu, kas sākas ar diska burtu, piemēram, C:\\.',
+  'refusal.notLocal': 'Šī mape atrodas tīkla, USB vai optiskajā diskā. Izvēlies mapi šī datora iebūvētajā diskā.',
+  'refusal.noAcl': 'Šis disks nevar ierobežot, kas maina tā failus, kā tas ir ar FAT un exFAT. Izvēlies mapi NTFS diskā.',
+  'refusal.notEmpty': 'Šajā mapē jau ir citi faili. Izvēlies tukšu mapi vai izveido jaunu.',
+  'refusal.link': 'Šī mape vai kāda virs tās ir saite uz citu vietu. Izvēlies īsto mapi.',
+  'refusal.file': 'Fails ar šādu nosaukumu jau pastāv. Izvēlies mapi.',
   'refusal.fixed': 'Šajā sistēmā {name} vienmēr tiek instalēta savā ierastajā mapē.',
 
   'chooser.path': 'Mapes ceļš',
@@ -71,7 +71,7 @@ export const lv: Dict = {
 
   'done.installed': '{name} ir instalēta.',
   'done.uninstalled': '{name} ir atinstalēta.',
-  'done.kept': 'Jūsu iestatījumi un dati joprojām ir vietā.',
+  'done.kept': 'Tavi iestatījumi un dati joprojām ir vietā.',
   'done.later': '{name} pirmajā palaišanā pats lejupielādēs: {list}.',
   'done.reason': '{component}: {reason}',
   'done.choiceFailed': 'Tas neizdevās: {choice}',
@@ -86,6 +86,6 @@ export const lv: Dict = {
   'confirm.kept': 'Paliek',
   'confirm.program': 'Programma un tās mape',
   'confirm.updates': 'Automātiskie atjauninājumi',
-  'confirm.data': 'Jūsu iestatījumi un dati',
+  'confirm.data': 'Tavi iestatījumi un dati',
   'confirm.windowData': 'Dzēst arī to, ko atceras {name} logs, piemēram, valodu un izskatu',
 };

@@ -28,7 +28,7 @@ export const id: Dict = {
   'welcome.repair': '{name} {version} sudah terpasang. Memasangnya lagi akan memperbaikinya, dan pengaturan Anda tetap seperti semula.',
 
   'options.folder': 'Folder pemasangan',
-  'options.folderHint': '{name} memperbarui dirinya sendiri di latar belakang. Penginstal menyiapkan folder yang kamu pilih untuk itu.',
+  'options.folderHint': '{name} memperbarui dirinya sendiri di latar belakang. Penginstal menyiapkan folder yang Anda pilih untuk itu.',
   'options.startMenu': 'Entri di menu Start',
   'options.menu': 'Entri di menu aplikasi',
   'options.desktop': 'Pintasan di desktop',
